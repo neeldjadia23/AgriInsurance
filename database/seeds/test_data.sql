@@ -1,0 +1,261 @@
+-- ============================================================================
+-- Seed Data for Agricultural Insurance GIS Reporting Platform (POC/Demo)
+-- ============================================================================
+-- This script populates the database with sample data for testing and development
+-- Requirements: 30.2, 30.3, 30.4, 30.5, 30.6
+
+-- ============================================================================
+-- 1. Users Table
+-- ============================================================================
+-- Password for admin@test.com: "admin123" (bcrypt cost 12)
+INSERT INTO users (id, email, password_hash, role, created_at, updated_at) VALUES
+('550e8400-e29b-41d4-a716-446655440000', 'admin@test.com', '$2a$12$gg3VzMOyLxuYIzPvX9iZd.E5E1e3gkRHrRcqV7FTZMvr.9NVsqMne', 'admin', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- ============================================================================
+-- 2. Farmers Table
+-- ============================================================================
+-- Sample farmers across multiple villages and districts (Requirements 30.3, 30.4)
+INSERT INTO farmers (id, name, email, phone, address, village, district, state, created_at, updated_at) VALUES
+-- District: Pune
+('farmer-001', 'Rajesh Kumar Patil', 'rajesh.patil@example.com', '+91-9876543210', 'Survey No. 45, Near Temple', 'Shikrapur', 'Pune', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('farmer-002', 'Sanjay Deshmukh', 'sanjay.d@example.com', '+91-9876543211', 'Plot 12, Main Road', 'Shirur', 'Pune', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('farmer-003', 'Meera Jadhav', 'meera.jadhav@example.com', '+91-9876543212', 'Village Center, Near School', 'Shikrapur', 'Pune', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+
+-- District: Nashik
+('farmer-004', 'Prakash Bhosale', 'prakash.b@example.com', '+91-9876543213', 'Survey No. 78, Highway Side', 'Sinnar', 'Nashik', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('farmer-005', 'Anita Kulkarni', 'anita.k@example.com', '+91-9876543214', 'Plot 34, Near Dam', 'Dindori', 'Nashik', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+
+-- District: Satara
+('farmer-006', 'Vishwas Thorat', 'vishwas.t@example.com', '+91-9876543215', 'Survey No. 23, Hilltop Area', 'Koregaon', 'Satara', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('farmer-007', 'Lata Shinde', 'lata.shinde@example.com', '+91-9876543216', 'Plot 56, Valley Road', 'Wai', 'Satara', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+
+-- District: Solapur
+('farmer-008', 'Ganesh Pawar', 'ganesh.pawar@example.com', '+91-9876543217', 'Survey No. 89, Near Lake', 'Barshi', 'Solapur', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('farmer-009', 'Sunita Kamble', 'sunita.k@example.com', '+91-9876543218', 'Plot 67, Cotton Fields', 'Pandharpur', 'Solapur', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+
+-- District: Ahmednagar
+('farmer-010', 'Deepak Gaikwad', 'deepak.g@example.com', '+91-9876543219', 'Survey No. 101, Sugarcane Area', 'Rahuri', 'Ahmednagar', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- ============================================================================
+-- 3. Land Plots Table
+-- ============================================================================
+-- Sample land plots with valid GeoJSON polygons in SRID 4326 (Requirements 30.4, 30.6)
+-- Note: Geometries are stored as TEXT (GeoJSON format), acreage_ha will be calculated using SpatiaLite Area() function
+
+-- Plot 1: Rajesh Kumar Patil - Shikrapur, Pune (Rectangular plot ~2 hectares)
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at)
+VALUES (
+    'plot-001',
+    'farmer-001',
+    'SN-45/1',
+    'Shikrapur',
+    'Pune',
+    '{"type":"Polygon","coordinates":[[[73.921234,18.678901],[73.923456,18.678901],[73.923456,18.680123],[73.921234,18.680123],[73.921234,18.678901]]]}',
+    2.45,
+    'Wheat',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+);
+
+-- Plot 2: Rajesh Kumar Patil - Second plot (Polygon ~1.5 hectares)
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at)
+VALUES (
+    'plot-002',
+    'farmer-001',
+    'SN-45/2',
+    'Shikrapur',
+    'Pune',
+    '{"type":"Polygon","coordinates":[[[73.924000,18.679000],[73.925500,18.679000],[73.925500,18.680000],[73.924000,18.680000],[73.924000,18.679000]]]}',
+    1.67,
+    'Rice',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+);
+
+-- Plot 3: Sanjay Deshmukh - Shirur, Pune (Irregular polygon ~3 hectares)
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at)
+VALUES (
+    'plot-003',
+    'farmer-002',
+    'SN-12/A',
+    'Shirur',
+    'Pune',
+    '{"type":"Polygon","coordinates":[[[74.421000,18.831000],[74.423500,18.831000],[74.424000,18.833500],[74.422000,18.834000],[74.420500,18.832500],[74.421000,18.831000]]]}',
+    3.12,
+    'Sugarcane',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+);
+
+-- Plot 4: Meera Jadhav - Shikrapur, Pune (Small plot ~0.8 hectares)
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at)
+VALUES (
+    'plot-004',
+    'farmer-003',
+    'SN-78/B',
+    'Shikrapur',
+    'Pune',
+    '{"type":"Polygon","coordinates":[[[73.920000,18.681000],[73.921000,18.681000],[73.921000,18.681800],[73.920000,18.681800],[73.920000,18.681000]]]}',
+    0.89,
+    'Vegetables',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+);
+
+-- Plot 5: Prakash Bhosale - Sinnar, Nashik (Large plot ~5 hectares)
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at)
+VALUES (
+    'plot-005',
+    'farmer-004',
+    'SN-34/1',
+    'Sinnar',
+    'Nashik',
+    '{"type":"Polygon","coordinates":[[[73.990000,19.850000],[73.995000,19.850000],[73.995000,19.854000],[73.990000,19.854000],[73.990000,19.850000]]]}',
+    4.98,
+    'Onion',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+);
+
+-- Plot 6: Anita Kulkarni - Dindori, Nashik (Medium plot ~2.2 hectares)
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at)
+VALUES (
+    'plot-006',
+    'farmer-005',
+    'SN-56/C',
+    'Dindori',
+    'Nashik',
+    '{"type":"Polygon","coordinates":[[[73.830000,20.210000],[73.832500,20.210000],[73.832500,20.212500],[73.830000,20.212500],[73.830000,20.210000]]]}',
+    2.23,
+    'Grapes',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+);
+
+-- Plot 7: Vishwas Thorat - Koregaon, Satara (Medium plot ~2.8 hectares)
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at)
+VALUES (
+    'plot-007',
+    'farmer-006',
+    'SN-89/A',
+    'Koregaon',
+    'Satara',
+    '{"type":"Polygon","coordinates":[[[74.050000,17.720000],[74.053000,17.720000],[74.053000,17.723000],[74.050000,17.723000],[74.050000,17.720000]]]}',
+    2.84,
+    'Cotton',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+);
+
+-- Plot 8: Lata Shinde - Wai, Satara (Small plot ~1.2 hectares)
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at)
+VALUES (
+    'plot-008',
+    'farmer-007',
+    'SN-23/D',
+    'Wai',
+    'Satara',
+    '{"type":"Polygon","coordinates":[[[73.890000,17.950000],[73.891500,17.950000],[73.891500,17.951500],[73.890000,17.951500],[73.890000,17.950000]]]}',
+    1.18,
+    'Strawberry',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+);
+
+-- Plot 9: Ganesh Pawar - Barshi, Solapur (Large plot ~4.5 hectares)
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at)
+VALUES (
+    'plot-009',
+    'farmer-008',
+    'SN-67/1',
+    'Barshi',
+    'Solapur',
+    '{"type":"Polygon","coordinates":[[[75.700000,18.220000],[75.705000,18.220000],[75.705000,18.224500],[75.700000,18.224500],[75.700000,18.220000]]]}',
+    4.52,
+    'Soybean',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+);
+
+-- Plot 10: Sunita Kamble - Pandharpur, Solapur (Medium plot ~3.3 hectares)
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at)
+VALUES (
+    'plot-010',
+    'farmer-009',
+    'SN-45/E',
+    'Pandharpur',
+    'Solapur',
+    '{"type":"Polygon","coordinates":[[[75.330000,17.680000],[75.333500,17.680000],[75.333500,17.683500],[75.330000,17.683500],[75.330000,17.680000]]]}',
+    3.27,
+    'Cotton',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+);
+
+-- Plot 11: Deepak Gaikwad - Rahuri, Ahmednagar (Large plot ~5.5 hectares)
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at)
+VALUES (
+    'plot-011',
+    'farmer-010',
+    'SN-101/A',
+    'Rahuri',
+    'Ahmednagar',
+    '{"type":"Polygon","coordinates":[[[74.650000,19.380000],[74.656000,19.380000],[74.656000,19.385000],[74.650000,19.385000],[74.650000,19.380000]]]}',
+    5.47,
+    'Sugarcane',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+);
+
+-- ============================================================================
+-- 4. Policies Table
+-- ============================================================================
+-- Sample policies with varying statuses and all required fields (Requirements 30.5, 30.6)
+
+-- Accepted Policies (Current year coverage)
+INSERT INTO policies (id, farmer_id, land_plot_id, policy_number, crop_type, plan_type, coverage_level, insurance_options, agency_name, agent_name, start_date, end_date, premium_amount, coverage_amount, status, created_at, updated_at)
+VALUES 
+('policy-001', 'farmer-001', 'plot-001', 'POL-2024-001', 'Wheat', 'YP', '80%', 'IA YC', 'RTBR LLC', 'Agent Smith', '2024-01-01', '2024-12-31', 15000.00, 500000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-002', 'farmer-002', 'plot-003', 'POL-2024-002', 'Sugarcane', 'HIP-W', '95% - 35% - 100%', 'TS', 'AgriTrust Inc', 'Agent Johnson', '2024-03-01', '2024-12-31', 22000.00, 750000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-003', 'farmer-004', 'plot-005', 'POL-2024-003', 'Onion', 'YP', '85%', 'CP EU VA YC EU', 'FarmCare Ltd', 'Agent Williams', '2024-02-15', '2024-11-30', 35000.00, 1200000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-004', 'farmer-006', 'plot-007', 'POL-2024-004', 'Cotton', 'RP', '90%', 'IA YC', 'CropGuard', 'Agent Brown', '2024-04-01', '2024-12-31', 18000.00, 600000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-005', 'farmer-008', 'plot-009', 'POL-2024-005', 'Soybean', 'YP', '80%', 'IA YC', 'RTBR LLC', 'Agent Davis', '2024-01-15', '2024-10-31', 28000.00, 950000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-006', 'farmer-001', 'plot-002', 'POL-2024-006', 'Rice', 'YP', '80%', 'CP EU VA YC EU', 'FarmCare Ltd', 'Agent Garcia', '2024-01-01', '2024-12-31', 12000.00, 400000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-007', 'farmer-003', 'plot-004', 'POL-2024-007', 'Vegetables', 'HIP-W', '75%', 'TS', 'AgriTrust Inc', 'Agent Martinez', '2024-02-15', '2024-12-31', 14000.00, 450000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-008', 'farmer-005', 'plot-006', 'POL-2024-008', 'Grapes', 'RA', '88%', 'CP EU VA YC EU', 'CropGuard', 'Agent Rodriguez', '2024-03-01', '2024-11-30', 16000.00, 550000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-009', 'farmer-007', 'plot-008', 'POL-2024-009', 'Strawberry', 'YA', '92%', 'IA YC', 'RTBR LLC', 'Agent Lee', '2024-03-15', '2024-12-31', 18500.00, 620000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-010', 'farmer-009', 'plot-010', 'POL-2024-010', 'Cotton', 'YP', '85%', 'TS', 'FarmCare Ltd', 'Agent Walker', '2024-02-01', '2024-12-31', 24000.00, 800000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- Estimates & Binders Policies
+INSERT INTO policies (id, farmer_id, land_plot_id, policy_number, crop_type, plan_type, coverage_level, insurance_options, agency_name, agent_name, start_date, end_date, premium_amount, coverage_amount, status, created_at, updated_at)
+VALUES 
+('policy-011', 'farmer-002', 'plot-003', 'POL-2024-011', 'Peanuts', 'YP', '70%', 'CP EU VA YC EU', 'AgriTrust Inc', 'Agent Hall', '2026-04-01', '2026-12-31', 19000.00, 650000.00, 'Estimates & Binders', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-012', 'farmer-004', 'plot-005', 'POL-2024-012', 'Onion', 'HIP-W', '80%', 'IA YC', 'CropGuard', 'Agent Young', '2026-05-01', '2026-12-31', 32000.00, 1100000.00, 'Estimates & Binders', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- Open Changes Policies
+INSERT INTO policies (id, farmer_id, land_plot_id, policy_number, crop_type, plan_type, coverage_level, insurance_options, agency_name, agent_name, start_date, end_date, premium_amount, coverage_amount, status, created_at, updated_at)
+VALUES 
+('policy-013', 'farmer-010', 'plot-011', 'POL-2024-013', 'Sugarcane', 'RP', '90%', 'TS', 'RTBR LLC', 'Agent Hernandez', '2024-02-01', '2024-12-31', 38000.00, 1300000.00, 'Open Changes', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- Cancelled Policies
+INSERT INTO policies (id, farmer_id, land_plot_id, policy_number, crop_type, plan_type, coverage_level, insurance_options, agency_name, agent_name, start_date, end_date, premium_amount, coverage_amount, status, created_at, updated_at)
+VALUES 
+('policy-014', 'farmer-003', 'plot-004', 'POL-2024-014', 'Vegetables', 'YP', '75%', 'CP EU VA YC EU', 'FarmCare Ltd', 'Agent Lopez', '2024-01-01', '2024-12-31', 8000.00, 250000.00, 'Cancelled', '2024-01-01 00:00:00', '2024-06-15 00:00:00'),
+('policy-015', 'farmer-009', 'plot-010', 'POL-2024-015', 'Cotton', 'HIP-W', '80%', 'IA YC', 'AgriTrust Inc', 'Agent King', '2024-02-01', '2024-12-31', 24000.00, 800000.00, 'Cancelled', '2024-02-01 00:00:00', '2024-08-01 00:00:00');
+
+-- Note: All policies are now properly linked to farmers and include insurance details
+
+-- ============================================================================
+-- Summary Statistics (for reference)
+-- ============================================================================
+-- Total Farmers: 10
+-- Total Land Plots: 11
+-- Total Policies: 15 (10 Accepted, 2 Estimates & Binders, 1 Open Changes, 2 Cancelled)
+-- Policy Statuses:
+--   - Accepted: 10 policies
+--   - Estimates & Binders: 2 policies
+--   - Open Changes: 1 policy
+--   - Cancelled: 2 policies
+-- Districts: Pune (3 farmers), Nashik (2), Satara (2), Solapur (2), Ahmednagar (1)
+-- Villages: Shikrapur, Shirur, Sinnar, Dindori, Koregaon, Wai, Barshi, Pandharpur, Rahuri
+-- ============================================================================

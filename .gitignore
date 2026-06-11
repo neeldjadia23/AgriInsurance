@@ -1,0 +1,81 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Visual Studio Code
+.vscode/
+.history/
+
+# Go build outputs
+**/bin/
+**/build/
+**/*.exe
+**/*.exe~
+**/*.dll
+**/*.so
+**/*.dylib
+**/*.test
+**/*.out
+
+# Go module cache and dependency directories
+**/vendor/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Node/npm
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+pnpm-lock.yaml
+.yarn/**
+
+# Vite / build
+dist/
+build/
+
+# Environment files
+.env
+.env.*
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Coverage reports
+coverage/
+*.lcov
+
+# System files
+*.bak
+*.backup
+
+# Ignore generated IDE project files
+*.idea/
+*.iml
+
+# Ignore GoLand and JetBrains file caches
+.idea/
+*.iws
+*.ipr
+
+# Ignore any local secrets or credentials
+secrets/
+
+# Ignore compiled frontend assets
+frontend/dist/
