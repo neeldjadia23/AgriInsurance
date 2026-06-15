@@ -4,6 +4,7 @@ import { LoginPage } from './components/auth/LoginPage';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
 import { Layout } from './components/common/Layout';
 import { HomePage } from './components/dashboard/HomePage';
+import { GISDashboard } from './components/dashboard/GISDashboard';
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
           >
             <Route index element={<Navigate to="/dashboard" replace />} />
             <Route path="dashboard" element={<HomePage />} />
+            <Route path="dashboard/gis" element={<GISDashboard />} />
           </Route>
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>

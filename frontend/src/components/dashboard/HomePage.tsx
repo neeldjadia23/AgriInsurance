@@ -1,4 +1,5 @@
 import { Alert, Box, Button, Paper, Stack, Typography } from '@mui/material';
+import { Link as RouterLink } from 'react-router-dom';
 import MapOutlinedIcon from '@mui/icons-material/MapOutlined';
 import QueryStatsOutlinedIcon from '@mui/icons-material/QueryStatsOutlined';
 
@@ -14,7 +15,7 @@ export function HomePage() {
         </Typography>
       </Box>
 
-      <Alert severity="success">Authentication flow is connected. Analytics and GIS data views come next.</Alert>
+      <Alert severity="success">Authentication flow is connected. Analytics and GIS data views are active.</Alert>
 
       <Box className="next-actions">
         <Paper elevation={0} className="action-panel">
@@ -31,10 +32,10 @@ export function HomePage() {
           <MapOutlinedIcon color="primary" />
           <Typography variant="h6">GIS Map</Typography>
           <Typography color="text.secondary">
-            Plot polygons, filters, popups, and report downloads will attach to the GIS service.
+            Plot polygons, filters, popups, and report downloads are available on the GIS page.
           </Typography>
-          <Button disabled variant="outlined">
-            Pending service
+          <Button component={RouterLink} to="/dashboard/gis" variant="contained">
+            Open GIS Dashboard
           </Button>
         </Paper>
       </Box>

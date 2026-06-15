@@ -1,7 +1,8 @@
-import { Outlet, useNavigate } from 'react-router-dom';
-import { AppBar, Box, Button, Container, Stack, Toolbar, Typography } from '@mui/material';
+import { Outlet, useNavigate, Link as RouterLink } from 'react-router-dom';
+import { AppBar, Box, Button, Container, Link, Stack, Toolbar, Typography } from '@mui/material';
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
 import DashboardOutlinedIcon from '@mui/icons-material/DashboardOutlined';
+import MapOutlinedIcon from '@mui/icons-material/MapOutlined';
 import { authService } from '../../services/authService';
 import { useAuth } from '../../hooks/useAuth';
 
@@ -27,6 +28,14 @@ export function Layout() {
             <Typography variant="h6" component="div">
               AgriSompo
             </Typography>
+            <Stack direction="row" spacing={2} sx={{ ml: 4 }}>
+              <Link component={RouterLink} to="/dashboard" underline="none">
+                Dashboard
+              </Link>
+              <Link component={RouterLink} to="/dashboard/gis" underline="none">
+                GIS
+              </Link>
+            </Stack>
           </Stack>
           <Button color="inherit" endIcon={<LogoutOutlinedIcon />} onClick={handleLogout}>
             Logout

@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { CssBaseline, ThemeProvider, createTheme } from '@mui/material';
 import App from './App';
+import 'leaflet/dist/leaflet.css';
 import './styles.css';
 
 const queryClient = new QueryClient({

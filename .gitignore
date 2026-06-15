@@ -79,3 +79,5 @@ secrets/
 
 # Ignore compiled frontend assets
 frontend/dist/
+
+poc1
