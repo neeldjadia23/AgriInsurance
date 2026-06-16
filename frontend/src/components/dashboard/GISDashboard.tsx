@@ -15,12 +15,13 @@ const cropColors: Record<string, string> = {
   Onion: 'yellow',
   Soybean: 'brown',
   Strawberry: 'pink',
-  Cotton: 'lightblue',
+  
 };
 
 function PolygonRenderer({ fields }: { fields: FieldData[] }) {
   const map = useMap();
-  const layerGroupRef = useRef<L.LayerGroup | null>(null);
+  // /const layerGroupRef = useRef<L.LayerGroup | null>(null);
+  const layerGroupRef = useRef<L.FeatureGroup | null>(null);
 
   useEffect(() => {
     if (!map) {
@@ -36,7 +37,8 @@ function PolygonRenderer({ fields }: { fields: FieldData[] }) {
     }
 
     // Create a new layer group for all polygons
-    layerGroupRef.current = L.layerGroup().addTo(map);
+    //layerGroupRef.current = L.layerGroup().addTo(map);
+    layerGroupRef.current = L.featureGroup().addTo(map);
 
     let polygonCount = 0;
 
@@ -54,6 +56,7 @@ function PolygonRenderer({ fields }: { fields: FieldData[] }) {
 
     // Add field polygons
     fields.forEach((field, index) => {
+      console.log(field.farmer_name, field.coordinates);
       try {
         const coordinates: L.LatLngTuple[] = field.coordinates.map(([lat, lon]) => [lat, lon]);
         
@@ -95,7 +98,7 @@ function PolygonRenderer({ fields }: { fields: FieldData[] }) {
       try {
         const bounds = layerGroupRef.current!.getBounds();
         if (bounds.isValid && bounds.isValid()) {
-          map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
+          // map.fitBounds(bounds, { padding: [30, 30], maxZoom: 18 });
           console.log('✅ Map fitted to polygon bounds');
         } else {
           console.warn('⚠️ Bounds are not valid');
@@ -120,19 +123,35 @@ export function GISDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  // useEffect(() => {
+  //   gisService
+  //     .getFields()
+  //     .then((response) => {
+  //       //const fieldData = response.data.fields || [];
+  //       const fieldData = response.data;
+  //       console.log('Fields loaded:', fieldData.length);
+  //       setFields(fieldData);
+  //     })
+  //     .catch((err) => {
+  //       setError(err.message || 'Failed to load field data');
+  //     })
+  //     .finally(() => setLoading(false));
+  // }, []);
   useEffect(() => {
-    gisService
-      .getFields()
-      .then((response) => {
-        const fieldData = response.data.fields || [];
-        console.log('Fields loaded:', fieldData.length);
-        setFields(fieldData);
-      })
-      .catch((err) => {
-        setError(err.message || 'Failed to load field data');
-      })
-      .finally(() => setLoading(false));
-  }, []);
+  gisService
+    .getFields()
+    .then((response) => {
+      const fieldData = response.data.fields;
+
+      console.log('Fields loaded:', fieldData.length);
+
+      setFields(fieldData);
+    })
+    .catch((err) => {
+      setError(err.message || 'Failed to load field data');
+    })
+    .finally(() => setLoading(false));
+}, []);
 
   if (loading) {
     return (
@@ -158,7 +177,12 @@ export function GISDashboard() {
       </Typography>
 
       <Box sx={{ height: 560, borderRadius: 2, overflow: 'hidden' }}>
-        <MapContainer center={[18.75, 73.4]} zoom={12} style={{ height: '100%', width: '100%' }}>
+        {/* <MapContainer center={[18.75, 73.4]} zoom={12} style={{ height: '100%', width: '100%' }}> */}
+<MapContainer
+  center={[18.5814, 73.6897]}
+  zoom={15}
+  style={{ height: '100%', width: '100%' }}
+>
           <TileLayer 
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" 

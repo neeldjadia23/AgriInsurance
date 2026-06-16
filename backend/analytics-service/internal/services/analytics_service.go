@@ -3,7 +3,7 @@ package services
 import (
 	"database/sql"
 	"fmt"
-	"strings"
+	
 
 	"github.com/agrisompo/analytics-service/internal/models"
 )

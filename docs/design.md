@@ -1181,7 +1181,12 @@ function GISMapComponent() {
   };
   
   return (
-    <MapContainer center={[20.5937, 78.9629]} zoom={5} style={{ height: '600px' }}>
+#     <MapContainer center={[20.5937, 78.9629]} zoom={5} style={{ height: '600px' }}>
+<MapContainer
+  center={[18.5865, 73.6945]}
+  zoom={15}
+  style={{ height: '100%', width: '100%' }}
+>
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; OpenStreetMap contributors'

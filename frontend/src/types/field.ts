@@ -9,3 +9,8 @@ export interface FieldData {
   district: string;
   state: string;
 }
+
+export interface FieldsResponse {
+  fields: FieldData[];
+  total: number;
+}
