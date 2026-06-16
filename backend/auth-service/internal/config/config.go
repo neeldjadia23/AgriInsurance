@@ -14,7 +14,7 @@ type Config struct {
 // LoadConfig loads configuration from environment variables
 func LoadConfig() *Config {
 	return &Config{
-		DBPath:    getEnv("DB_PATH", "../../../agri-insurance.db"), // Default to root path
+		DBPath:    getEnv("DB_PATH", "../../agri-insurance.db"), // Default to root path
 		JWTSecret: getEnv("JWT_SECRET", "your-secret-key-change-in-production-min-256-bits"),
 		Port:      getEnv("AUTH_PORT", "8001"),
 	}
