@@ -21,7 +21,7 @@ graph TB
     end
     
     subgraph "Microservices Layer"
-        AUTH[Auth Service<br/>:8001<br/>JWT + Console OTP]
+        AUTH[Auth Service<br/>:8089<br/>JWT + Console OTP]
         ANALYTICS[Analytics Service<br/>:8002<br/>Dashboards]
         GIS[GIS Report Service<br/>:8003<br/>Maps + PDFs]
     end
@@ -65,7 +65,7 @@ graph TB
         end
         
         subgraph "Backend Containers"
-            AUTH_C[auth-service<br/>Port 8001]
+            AUTH_C[auth-service<br/>Port 8089]
             ANALYTICS_C[analytics-service<br/>Port 8002]
             GIS_C[gis-report-service<br/>Port 8003]
         end
@@ -2138,7 +2138,7 @@ All services communicate via **synchronous HTTP REST APIs** through the Nginx re
 
 ```
 Client → Nginx :80 → Route based on path prefix
-                  ├── /api/auth/*       → auth-service:8001
+                  ├── /api/auth/*       → auth-service:8089
                   ├── /api/analytics/*  → analytics-service:8002
                   ├── /api/gis/*        → gis-report-service:8003
                   └── /*                → frontend static files
@@ -2158,7 +2158,7 @@ server {
     
     # Auth service proxy
     location /api/auth/ {
-        proxy_pass http://auth-service:8001;
+        proxy_pass http://auth-service:8089;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
     }
@@ -2204,7 +2204,7 @@ sequenceDiagram
 ```mermaid
 graph TD
     subgraph "Services"
-        AUTH[Auth Service<br/>Port 8001]
+        AUTH[Auth Service<br/>Port 8089]
         ANALYTICS[Analytics Service<br/>Port 8002]
         GIS[GIS Report Service<br/>Port 8003]
     end
@@ -2307,7 +2307,7 @@ sessions table structure:
 7. Configure Nginx to route /api/auth/* requests
 
 **Deliverables**:
-- Fully functional auth service running on port 8001
+- Fully functional auth service running on port 8089
 - All authentication endpoints tested through Nginx
 - Console OTP logging working
 

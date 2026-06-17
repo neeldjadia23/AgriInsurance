@@ -2,7 +2,7 @@ import axios from 'axios';
 import { clearTokens, getAccessToken, getRefreshToken, saveTokens } from '../utils/tokenManager';
 
 export const apiClient = axios.create({
-  baseURL: '/',
+  baseURL: 'http://localhost:8001',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -26,7 +26,7 @@ apiClient.interceptors.response.use(
       originalRequest._retry = true;
 
       try {
-        const response = await axios.post('/api/auth/refresh', {
+        const response = await axios.post('http://localhost:8001/api/auth/refresh', {
           refresh_token: refreshToken,
         });
         saveTokens(response.data);

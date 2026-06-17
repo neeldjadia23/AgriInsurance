@@ -1,7 +1,9 @@
 package config
 
 import (
-	"os"
+	"log"
+
+	sharedConfig "github.com/agrisompo/shared/config"
 )
 
 // Config holds the application configuration
@@ -13,17 +15,14 @@ type Config struct {
 
 // LoadConfig loads configuration from environment variables
 func LoadConfig() *Config {
-	return &Config{
-		DBPath:    getEnv("DB_PATH", "../../agri-insurance.db"), // Default to root path
-		JWTSecret: getEnv("JWT_SECRET", "your-secret-key-change-in-production-min-256-bits"),
-		Port:      getEnv("AUTH_PORT", "8001"),
+	// Load .env file
+	if err := sharedConfig.LoadEnvFile(); err != nil {
+		log.Printf("Warning: Could not load .env file: %v", err)
 	}
-}
 
-// getEnv gets an environment variable with a default value
-func getEnv(key, defaultValue string) string {
-	if value := os.Getenv(key); value != "" {
-		return value
+	return &Config{
+		DBPath:    sharedConfig.GetDbPath(),
+		JWTSecret: sharedConfig.GetEnv("JWT_SECRET", "agrisompo-platform-secret-key-minimum-256-bits-length-required"),
+		Port:      sharedConfig.GetEnv("AUTH_SERVICE_PORT", "8001"),
 	}
-	return defaultValue
 }

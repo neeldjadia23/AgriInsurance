@@ -3,20 +3,22 @@ package main
 import (
 	"log"
 	"net/http"
-	"os"
 
 	"github.com/agrisompo/gis-report-service/internal/config"
 	"github.com/agrisompo/gis-report-service/internal/handlers"
 	"github.com/agrisompo/gis-report-service/internal/services"
 	"github.com/gin-gonic/gin"
+	sharedConfig "github.com/agrisompo/shared/config"
 )
 
 func main() {
-	// Get database path from environment or use default
-	dbPath := os.Getenv("DB_PATH")
-	if dbPath == "" {
-		dbPath = "../../agri-insurance.db"
+	// Load .env file
+	if err := sharedConfig.LoadEnvFile(); err != nil {
+		log.Printf("Warning: Could not load .env file: %v", err)
 	}
+
+	// Get database path from config
+	dbPath := sharedConfig.GetDbPath()
 
 	// Initialize database connection
 	db, err := config.GetDatabase(dbPath)
@@ -48,10 +50,7 @@ func main() {
 	router.POST("/api/fields/:id/coordinates", gisHandler.UpdateFieldCoordinates)
 
 	// Start server
-	port := os.Getenv("PORT")
-	if port == "" {
-		port = "8083"
-	}
+	port := sharedConfig.GetEnv("GIS_SERVICE_PORT", "8083")
 
 	log.Printf("GIS Report service starting on port %s\n", port)
 	if err := router.Run(":" + port); err != nil && err != http.ErrServerClosed {

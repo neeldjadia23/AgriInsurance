@@ -4,20 +4,22 @@ import (
 	
 	"log"
 	"net/http"
-	"os"
 
 	"github.com/agrisompo/analytics-service/internal/config"
 	"github.com/agrisompo/analytics-service/internal/handlers"
 	"github.com/agrisompo/analytics-service/internal/services"
 	"github.com/gin-gonic/gin"
+	sharedConfig "github.com/agrisompo/shared/config"
 )
 
 func main() {
-	// Get database path from environment or use default
-	dbPath := os.Getenv("DB_PATH")
-	if dbPath == "" {
-		dbPath = "../../agri-insurance.db"
+	// Load .env file
+	if err := sharedConfig.LoadEnvFile(); err != nil {
+		log.Printf("Warning: Could not load .env file: %v", err)
 	}
+
+	// Get database path from config
+	dbPath := sharedConfig.GetDbPath()
 
 	// Initialize database connection
 	db, err := config.GetDatabase(dbPath)
@@ -47,10 +49,7 @@ func main() {
 	router.GET("/api/filter-options", analyticsHandler.GetFilterOptions)
 
 	// Start server
-	port := os.Getenv("PORT")
-	if port == "" {
-		port = "8082"
-	}
+	port := sharedConfig.GetEnv("ANALYTICS_SERVICE_PORT", "8082")
 
 	log.Printf("Analytics service starting on port %s\n", port)
 	if err := router.Run(":" + port); err != nil && err != http.ErrServerClosed {

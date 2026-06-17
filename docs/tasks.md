@@ -205,7 +205,7 @@ This plan implements a proof-of-concept Agricultural Insurance GIS Reporting Pla
     - Initialize database connection with SpatiaLite
     - Add CORS middleware for frontend access
     - Add error logging middleware
-    - Start HTTP server on port 8001
+    - Start HTTP server on port 8089
     - Add graceful shutdown handling
     - _Requirements: 18.1, 18.2, 18.3, 18.4, 18.5, 18.6_
 
@@ -216,7 +216,7 @@ This plan implements a proof-of-concept Agricultural Insurance GIS Reporting Pla
     - Copy source code
     - Build Go binary
     - Use multi-stage build for smaller final image
-    - Expose port 8001
+    - Expose port 8089
     - Set non-root user for security
     - _Requirements: Infrastructure setup_
 
@@ -519,7 +519,7 @@ This plan implements a proof-of-concept Agricultural Insurance GIS Reporting Pla
   - [~] 9.1 Create Nginx configuration
     - Create nginx/nginx.conf with HTTP server listening on port 80
     - Configure location / to serve frontend static files
-    - Configure location /api/auth/ to proxy to auth-service:8001
+    - Configure location /api/auth/ to proxy to auth-service:8089
     - Configure location /api/analytics/ to proxy to analytics-service:8002
     - Configure location /api/gis/ to proxy to gis-report-service:8003
     - Add proxy headers: Host, X-Real-IP, X-Forwarded-For
@@ -536,7 +536,7 @@ This plan implements a proof-of-concept Agricultural Insurance GIS Reporting Pla
 
   - [~] 9.3 Create Docker Compose configuration
     - Create docker-compose.yml in project root
-    - Define auth-service container: build backend/auth-service, port 8001, environment variables
+    - Define auth-service container: build backend/auth-service, port 8089, environment variables
     - Define analytics-service container: build backend/analytics-service, port 8002
     - Define gis-report-service container: build backend/gis-report-service, port 8003
     - Define nginx container: build nginx/, port 80:80

@@ -3,9 +3,10 @@
 # ============================================================================
 # Initializes the SQLite database, applies all migrations, and seeds test data
 # Usage: powershell -ExecutionPolicy Bypass -File database/init.ps1
+# This script loads DB_PATH from .env file or accepts it as a parameter
 
 param(
-    [string]$DBPath = "agri-insurance.db",
+    [string]$DBPath = "",
     [switch]$Clean = $false,
     [switch]$Verbose = $false
 )
@@ -26,17 +27,39 @@ Write-Color "===================================================================
 Write-Color "Agricultural Insurance GIS Platform - Database Initialization" "Cyan"
 Write-Color "============================================================================" "Cyan"
 
-# Check if sqlite3 is available
-Write-InfoMsg "Checking for sqlite3 command..."
-$sqliteCmd = Get-Command sqlite3 -ErrorAction SilentlyContinue
-if (-not $sqliteCmd) {
-    Write-ErrorMsg "sqlite3 command not found. Please install SQLite3."
-    Write-Color "Download from: https://www.sqlite.org/download.html" "Yellow"
-    exit 1
+# Load .env file if it exists
+$envPath = ".env"
+if (Test-Path $envPath) {
+    Write-InfoMsg "Loading environment variables from .env..."
+    $envContent = Get-Content $envPath -Raw
+    $envContent -split '\n' | ForEach-Object {
+        $line = $_.Trim()
+        if ($line -and -not $line.StartsWith("#")) {
+            $parts = $line -split "=", 2
+            if ($parts.Count -eq 2) {
+                $key = $parts[0].Trim()
+                $value = $parts[1].Trim()
+                [Environment]::SetEnvironmentVariable($key, $value)
+            }
+        }
+    }
+    Write-Color "✓ Environment variables loaded" "Green"
 }
-Write-Color "✓ sqlite3 found" "Green"
 
-# Resolve database path to absolute path
+# Determine database path
+if (-not $DBPath) {
+    $DBPath = [Environment]::GetEnvironmentVariable("DB_PATH")
+    if (-not $DBPath) {
+        $DBPath = "agri-insurance.db"
+    }
+}
+
+# If path is relative, make it relative to current location
+if (-not [System.IO.Path]::IsPathRooted($DBPath)) {
+    $DBPath = Join-Path (Get-Location) $DBPath
+}
+
+# Convert to absolute path
 $DBPath = (Resolve-Path -Path $DBPath -ErrorAction SilentlyContinue).Path
 if (-not $DBPath) {
     $DBPath = Join-Path (Get-Location) "agri-insurance.db"
@@ -58,6 +81,16 @@ if (-not (Test-Path $DBPath)) {
     Write-Color "✓ Database file created" "Green"
 }
 
+# Check if sqlite3 is available
+Write-InfoMsg "Checking for sqlite3 command..."
+$sqliteCmd = Get-Command sqlite3 -ErrorAction SilentlyContinue
+if (-not $sqliteCmd) {
+    Write-ErrorMsg "sqlite3 command not found. Please install SQLite3."
+    Write-Color "Download from: https://www.sqlite.org/download.html" "Yellow"
+    exit 1
+}
+Write-Color "✓ sqlite3 found" "Green"
+
 # Apply migrations in sequence
 $migrations = @(
     "001_create_users.sql",
@@ -66,7 +99,9 @@ $migrations = @(
     "004_create_farmers.sql",
     "005_create_land_plots.sql",
     "006_create_policies.sql",
-    "007_create_reports.sql"
+    "007_create_reports.sql",
+    "008_add_coordinates_to_land_plots.sql",
+    "009_populate_coordinates.sql"
 )
 
 $migrationDir = "database\migrations"
