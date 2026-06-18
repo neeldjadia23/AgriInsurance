@@ -4,6 +4,7 @@ export interface FieldData {
   farmer_name: string;
   crop_type: string;
   area_acres: number;
+  survey_number: string;
   coordinates: [number, number][];
   village: string;
   district: string;

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Box, CircularProgress, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 import { MapContainer, TileLayer, useMap } from 'react-leaflet';
 import { gisService } from '../../services/gisService';
+import { ReportDownload } from './ReportDownload';
 import type { FieldData } from '../../types/field';
 import L from 'leaflet';
 
@@ -98,7 +99,7 @@ function PolygonRenderer({ fields }: { fields: FieldData[] }) {
       try {
         const bounds = layerGroupRef.current!.getBounds();
         if (bounds.isValid && bounds.isValid()) {
-          // map.fitBounds(bounds, { padding: [30, 30], maxZoom: 18 });
+          map.fitBounds(bounds, { padding: [50, 50], maxZoom: 16 });
           console.log('✅ Map fitted to polygon bounds');
         } else {
           console.warn('⚠️ Bounds are not valid');
@@ -122,6 +123,7 @@ export function GISDashboard() {
   const [fields, setFields] = useState<FieldData[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const mapRef = useRef<HTMLDivElement>(null);
 
   // useEffect(() => {
   //   gisService
@@ -176,7 +178,17 @@ export function GISDashboard() {
         Visualize crop fields and export reports from the GIS service.
       </Typography>
 
-      <Box sx={{ height: 560, borderRadius: 2, overflow: 'hidden' }}>
+      <ReportDownload
+        mapRef={mapRef}
+        fieldsData={fields}
+        districts={Array.from(new Set(fields.map((f) => f.district)))}
+        cropTypes={Array.from(new Set(fields.map((f) => f.crop_type)))}
+        farmers={Array.from(
+          new Map(fields.map((f) => [f.farmer_name, { id: f.farmer_id, name: f.farmer_name }])).values()
+        )}
+      />
+
+      <Box ref={mapRef} sx={{ height: 560, borderRadius: 2, overflow: 'hidden' }}>
         {/* <MapContainer center={[18.75, 73.4]} zoom={12} style={{ height: '100%', width: '100%' }}> */}
 <MapContainer
   center={[18.5814, 73.6897]}
