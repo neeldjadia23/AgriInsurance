@@ -303,3 +303,44 @@ func (s *GISService) UpdateFieldCoordinates(fieldID string, coordinates [][]floa
 
 	return nil
 }
+
+
+func (s *GISService) GetFieldByID(fieldID string) (*models.FieldResponse, error) {
+
+	query := `
+		SELECT
+			lp.id,
+			lp.farmer_id,
+			f.name,
+			lp.crop_type,
+			lp.acreage_ha,
+			lp.geometry,
+			lp.village,
+			lp.district,
+			f.state
+		FROM land_plots lp
+		JOIN farmers f ON lp.farmer_id = f.id
+		WHERE lp.id = ?
+	`
+
+	var field models.FieldResponse
+	var coordJSON sql.NullString
+
+	err := s.db.QueryRow(query, fieldID).Scan(
+		&field.ID,
+		&field.FarmerID,
+		&field.FarmerName,
+		&field.CropType,
+		&field.AreaAcres,
+		&coordJSON,
+		&field.Village,
+		&field.District,
+		&field.State,
+	)
+
+	if err != nil {
+		return nil, err
+	}
+
+	return &field, nil
+}

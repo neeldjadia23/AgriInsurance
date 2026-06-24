@@ -23,6 +23,8 @@ desktop.ini
 
 # Database files
 *.db
+*.db-shm
+*.db-wal
 *.sqlite
 *.sqlite3
 
@@ -73,15 +75,17 @@ coverage/
 .idea/
 *.iws
 *.ipr
-
+*.tsbuildinfo
 # Ignore any local secrets or credentials
 secrets/
 
 # Ignore compiled frontend assets
 frontend/dist/
+frontend/screenshots/
+backend/gis-report-service/reports/
+frontend/*.png
+frontend/screenshots/
+backend/gis-report-service/screenshots/
 
 poc1
 
-echo "*.db-wal" >> .gitignore
-echo "*.db-shm" >> .gitignore
-echo "*.db" >> .gitignore

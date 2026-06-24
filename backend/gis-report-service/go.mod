@@ -5,6 +5,7 @@ go 1.25.0
 require (
 	github.com/agrisompo/shared v0.0.0
 	github.com/gin-gonic/gin v1.12.0
+	github.com/jung-kurt/gofpdf v1.16.2
 	github.com/mattn/go-sqlite3 v1.14.45
 )
 

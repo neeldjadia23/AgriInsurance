@@ -20,6 +20,20 @@ gisClient.interceptors.request.use((config) => {
 
 export const gisService = {
   getFields: () => gisClient.get<FieldsResponse>('/api/fields'),
-  //getFields: () => gisClient.get<FieldData[]>('/api/fields'),
+
   getFieldsGeoJSON: () => gisClient.get('/api/fields/geojson'),
+
+  generateDashboardReport: () =>
+    gisClient.post('/api/reports/dashboard'),
+
+  generateFilteredReport: (
+  district?: string,
+  crop?: string,
+  farmer?: string
+) =>
+  gisClient.post("/api/reports/filter", {
+    district,
+    crop,
+    farmer,
+  }),
 };
