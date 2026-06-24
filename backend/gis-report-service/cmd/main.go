@@ -7,8 +7,8 @@ import (
 	"github.com/agrisompo/gis-report-service/internal/config"
 	"github.com/agrisompo/gis-report-service/internal/handlers"
 	"github.com/agrisompo/gis-report-service/internal/services"
-	"github.com/gin-gonic/gin"
 	sharedConfig "github.com/agrisompo/shared/config"
+	"github.com/gin-gonic/gin"
 )
 
 func main() {
@@ -26,20 +26,13 @@ func main() {
 		log.Fatalf("Failed to initialize database: %v", err)
 	}
 	defer db.Close()
-	
-	
 
 	// Initialize service
 	gisService := services.NewGISService(db)
 
 	// Initialize handler
 	gisHandler := handlers.NewGISHandler(gisService)
-	reportService := services.NewReportService()
 
-	reportHandler := handlers.NewReportHandler(
-		gisService,
-		reportService,
-	)
 	// Setup Gin router
 	router := gin.Default()
 
@@ -56,14 +49,6 @@ func main() {
 	router.GET("/api/fields/geojson", gisHandler.GetFieldsAsGeoJSON)
 	router.POST("/api/fields/:id/coordinates", gisHandler.UpdateFieldCoordinates)
 
-	router.POST(
-		"/api/reports/dashboard",
-		reportHandler.GenerateDashboardReport,
-	)
-	router.POST(
-		"/api/reports/filter",
-		reportHandler.GenerateFilteredReport,
-	)
 	// Start server
 	port := sharedConfig.GetEnv("GIS_SERVICE_PORT", "8083")
 

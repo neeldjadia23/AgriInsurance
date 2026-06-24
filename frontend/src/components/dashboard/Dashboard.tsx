@@ -216,7 +216,7 @@ export function Dashboard() {
       legend: {
         position: 'bottom' as const,
         labels: {
-          font: { size: 12, weight: 500 as const },
+          font: { size: 12, weight: '500' as const },
           padding: 15,
           boxPadding: 5,
         },
@@ -288,7 +288,7 @@ export function Dashboard() {
           }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <Box>
-                <Typography variant="caption" sx={{ color: '#7f8c8d', textTransform: 'uppercase', fontWeight: 500, letterSpacing: '0.5px' }}>
+                <Typography variant="caption" sx={{ color: '#7f8c8d', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
                   Total Policies
                 </Typography>
                 <Typography variant="h4" sx={{ fontWeight: 'bold', color: '#2c3e50', mt: 1 }}>
@@ -311,7 +311,7 @@ export function Dashboard() {
           }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <Box>
-                <Typography variant="caption" sx={{ color: '#7f8c8d', textTransform: 'uppercase', fontWeight: 500, letterSpacing: '0.5px' }}>
+                <Typography variant="caption" sx={{ color: '#7f8c8d', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
                   Active Policies
                 </Typography>
                 <Typography variant="h4" sx={{ fontWeight: 'bold', color: '#2c3e50', mt: 1 }}>
@@ -334,7 +334,7 @@ export function Dashboard() {
           }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <Box>
-                <Typography variant="caption" sx={{ color: '#7f8c8d', textTransform: 'uppercase', fontWeight: 500, letterSpacing: '0.5px' }}>
+                <Typography variant="caption" sx={{ color: '#7f8c8d', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
                   Total Premium
                 </Typography>
                 <Typography variant="h4" sx={{ fontWeight: 'bold', color: '#2c3e50', mt: 1 }}>
@@ -357,7 +357,7 @@ export function Dashboard() {
           }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <Box>
-                <Typography variant="caption" sx={{ color: '#7f8c8d', textTransform: 'uppercase', fontWeight: 500, letterSpacing: '0.5px' }}>
+                <Typography variant="caption" sx={{ color: '#7f8c8d', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
                   Claims Pending
                 </Typography>
                 <Typography variant="h4" sx={{ fontWeight: 'bold', color: '#2c3e50', mt: 1 }}>
@@ -418,7 +418,7 @@ export function Dashboard() {
           }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <Box>
-                <Typography variant="caption" sx={{ color: '#7f8c8d', textTransform: 'uppercase', fontWeight: 500, letterSpacing: '0.5px' }}>
+                <Typography variant="caption" sx={{ color: '#7f8c8d', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
                   Total Fields
                 </Typography>
                 <Typography variant="h4" sx={{ fontWeight: 'bold', color: '#2c3e50', mt: 1 }}>
@@ -441,7 +441,7 @@ export function Dashboard() {
           }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <Box>
-                <Typography variant="caption" sx={{ color: '#7f8c8d', textTransform: 'uppercase', fontWeight: 500, letterSpacing: '0.5px' }}>
+                <Typography variant="caption" sx={{ color: '#7f8c8d', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
                   Total Acreage
                 </Typography>
                 <Typography variant="h4" sx={{ fontWeight: 'bold', color: '#2c3e50', mt: 1 }}>
@@ -464,7 +464,7 @@ export function Dashboard() {
           }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <Box>
-                <Typography variant="caption" sx={{ color: '#7f8c8d', textTransform: 'uppercase', fontWeight: 500, letterSpacing: '0.5px' }}>
+                <Typography variant="caption" sx={{ color: '#7f8c8d', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
                   Avg Field Size
                 </Typography>
                 <Typography variant="h4" sx={{ fontWeight: 'bold', color: '#2c3e50', mt: 1 }}>
@@ -487,7 +487,7 @@ export function Dashboard() {
           }}>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <Box>
-                <Typography variant="caption" sx={{ color: '#7f8c8d', textTransform: 'uppercase', fontWeight: 500, letterSpacing: '0.5px' }}>
+                <Typography variant="caption" sx={{ color: '#7f8c8d', textTransform: 'uppercase', fontWeight: '500', letterSpacing: '0.5px' }}>
                   Farmers
                 </Typography>
                 <Typography variant="h4" sx={{ fontWeight: 'bold', color: '#2c3e50', mt: 1 }}>
@@ -585,7 +585,7 @@ export function Dashboard() {
                   <TableCell sx={{ color: '#2c3e50', fontSize: '0.9rem' }}>
                     {policy.crop_type}
                   </TableCell>
-                  <TableCell align="right" sx={{ color: '#2c3e50', fontSize: '0.9rem', fontWeight: 500 }}>
+                  <TableCell align="right" sx={{ color: '#2c3e50', fontSize: '0.9rem', fontWeight: '500' }}>
                     ₹{(policy.premium_amount || 0).toLocaleString()}
                   </TableCell>
                   <TableCell sx={{ fontSize: '0.9rem' }}>
@@ -595,7 +595,7 @@ export function Dashboard() {
                         padding: '4px 10px',
                         borderRadius: '3px',
                         fontSize: '0.85rem',
-                        fontWeight: 500,
+                        fontWeight: '500',
                         backgroundColor: 
                           policy.status === 'Accepted' ? '#d4edda' :
                           policy.status === 'Estimates & Binders' ? '#fff3cd' :

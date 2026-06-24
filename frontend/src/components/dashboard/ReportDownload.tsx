@@ -1,9 +1,8 @@
 import React, { useState, useRef } from 'react';
 import { jsPDF } from 'jspdf';
+import html2canvas from 'html2canvas';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement, Title } from 'chart.js';
 import { Pie, Bar } from 'react-chartjs-2';
-import html2canvas from 'html2canvas';
-import type { FieldData } from '../../types/field';
 import {
   Box,
   Button,
@@ -33,6 +32,17 @@ interface ReportFilters {
   farmerName: string;
 }
 
+interface FieldData {
+  id: string;
+  farmer_id: string;
+  farmer_name: string;
+  survey_number: string;
+  village: string;
+  district: string;
+  area_acres: number;
+  crop_type: string;
+  coordinates: [number, number][];
+}
 
 // Register Chart.js components
 ChartJS.register(ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement, Title);
@@ -81,11 +91,6 @@ export const ReportDownload: React.FC<{
   const downloadReport = async () => {
     setLoading(true);
     try {
-        await gisService.generateFilteredReport(
-      filters.district,
-      filters.cropType,
-      filters.farmerName
-    );
       const pdf = new jsPDF('p', 'mm', 'a4');
       const pageWidth = pdf.internal.pageSize.getWidth();
       const pageHeight = pdf.internal.pageSize.getHeight();
@@ -98,12 +103,12 @@ export const ReportDownload: React.FC<{
       pdf.rect(0, 0, pageWidth, 28, 'F');
       
       pdf.setFontSize(24);
-      pdf.setFont('helvetica', 'bold');
+      pdf.setFont(undefined, 'bold');
       pdf.setTextColor(255, 255, 255);
       pdf.text('AgriSompo', margin, 10);
       
       pdf.setFontSize(10);
-      pdf.setFont('helvetica', 'normal');
+      pdf.setFont(undefined, 'normal');
       pdf.text('Field Report & Analysis', margin, 18);
       
       pdf.setFontSize(7);
@@ -118,60 +123,58 @@ export const ReportDownload: React.FC<{
           // Wait for map and tiles to fully load
           await new Promise(resolve => setTimeout(resolve, 3000));
           
-const img = new Image();
-
-await new Promise<void>((resolve, reject) => {
-  img.onload = () => resolve();
-  img.onerror = () => reject();
-
-  img.src =
-    `http://localhost:3000/screenshots/filtered-report.png?t=${Date.now()}`;
-});
-
-const aspectRatio = img.width / img.height;
-
-let mapWidth = contentWidth;
-let mapHeight = mapWidth / aspectRatio;
-
-if (mapHeight > 80) {
-  mapHeight = 80;
-  mapWidth = mapHeight * aspectRatio;
-}
-
-const xOffset =
-  margin + (contentWidth - mapWidth) / 2;
-
-pdf.addImage(
-  img,
-  'PNG',
-  xOffset,
-  yPosition,
-  mapWidth,
-  mapHeight
-);
-
-yPosition += mapHeight + 10;
+          const leafletContainer = mapRef.current.querySelector('.leaflet-container') as HTMLElement;
+          if (leafletContainer) {
+            const canvas = await html2canvas(leafletContainer, {
+              scale: 1,
+              useCORS: true,
+              allowTaint: true,
+              logging: false,
+              backgroundColor: '#ffffff',
+              imageTimeout: 0,
+            });
+            
+            const imgData = canvas.toDataURL('image/png');
+            const canvasWidth = canvas.width;
+            const canvasHeight = canvas.height;
+            const aspectRatio = canvasWidth / canvasHeight;
+            
+            // Fit map to page with proper aspect ratio (no stretching)
+            let mapWidth = contentWidth;
+            let mapHeight = mapWidth / aspectRatio;
+            
+            // Ensure it doesn't exceed available space
+            if (mapHeight > 80) {
+              mapHeight = 80;
+              mapWidth = mapHeight * aspectRatio;
+            }
+            
+            // Center horizontally
+            const xOffset = margin + (contentWidth - mapWidth) / 2;
+            pdf.addImage(imgData, 'PNG', xOffset, yPosition, mapWidth, mapHeight);
+            yPosition += mapHeight + 10;
+          }
         } catch (error) {
           console.error('Error capturing map:', error);
         }
       }
 
       // ===== REPORT FILTERS =====
-      pdf.setFont('helvetica', 'bold');
+      pdf.setFont(undefined, 'bold');
       pdf.setFontSize(10);
       pdf.setTextColor(44, 62, 80);
       pdf.text('Report Filters', margin, yPosition);
       yPosition += 5;
 
       pdf.setFontSize(8);
-      pdf.setFont('helvetica', 'normal');
+      pdf.setFont(undefined, 'normal');
       pdf.setTextColor(100, 100, 100);
       const filterText = `District: ${filters.district || 'All'}  •  Crop Type: ${filters.cropType || 'All'}  •  Farmer: ${filters.farmerName || 'All'}`;
       pdf.text(filterText, margin, yPosition);
       yPosition += 8;
 
       // ===== SUMMARY STATISTICS =====
-      pdf.setFont('helvetica', 'bold');
+      pdf.setFont(undefined, 'bold');
       pdf.setFontSize(10);
       pdf.setTextColor(44, 62, 80);
       pdf.text('Summary Statistics', margin, yPosition);
@@ -198,11 +201,11 @@ yPosition += mapHeight + 10;
       pdf.rect(margin, yPosition, boxWidth, boxHeight, 'F');
       pdf.rect(margin, yPosition, boxWidth, boxHeight);
       pdf.setFontSize(14);
-      pdf.setFont('helvetica', 'bold');
+      pdf.setFont(undefined, 'bold');
       pdf.setTextColor(52, 152, 219);
       pdf.text(String(filteredFields.length), margin + boxWidth / 2, yPosition + 9, { align: 'center' });
       pdf.setFontSize(7);
-      pdf.setFont('helvetica', 'normal');
+      pdf.setFont(undefined, 'normal');
       pdf.setTextColor(100, 100, 100);
       pdf.text('Total Fields', margin + boxWidth / 2, yPosition + 15, { align: 'center' });
 
@@ -212,11 +215,11 @@ yPosition += mapHeight + 10;
       pdf.rect(margin + boxWidth + 3, yPosition, boxWidth, boxHeight, 'F');
       pdf.rect(margin + boxWidth + 3, yPosition, boxWidth, boxHeight);
       pdf.setFontSize(14);
-      pdf.setFont('helvetica', 'bold');
+      pdf.setFont(undefined, 'bold');
       pdf.setTextColor(46, 204, 113);
       pdf.text(totalAcreage.toFixed(1), margin + boxWidth * 1.5 + 3, yPosition + 9, { align: 'center' });
       pdf.setFontSize(7);
-      pdf.setFont('helvetica', 'normal');
+      pdf.setFont(undefined, 'normal');
       pdf.setTextColor(100, 100, 100);
       pdf.text('Total Acres', margin + boxWidth * 1.5 + 3, yPosition + 15, { align: 'center' });
 
@@ -226,25 +229,25 @@ yPosition += mapHeight + 10;
       pdf.rect(margin + boxWidth * 2 + 6, yPosition, boxWidth, boxHeight, 'F');
       pdf.rect(margin + boxWidth * 2 + 6, yPosition, boxWidth, boxHeight);
       pdf.setFontSize(14);
-      pdf.setFont('helvetica', 'bold');
+      pdf.setFont(undefined, 'bold');
       pdf.setTextColor(230, 126, 34);
       pdf.text(avgAcreage.toFixed(2), margin + boxWidth * 2.5 + 6, yPosition + 9, { align: 'center' });
       pdf.setFontSize(7);
-      pdf.setFont('helvetica', 'normal');
+      pdf.setFont(undefined, 'normal');
       pdf.setTextColor(100, 100, 100);
       pdf.text('Avg Acres', margin + boxWidth * 2.5 + 6, yPosition + 15, { align: 'center' });
 
       yPosition += 23;
 
       // ===== KEY INSIGHTS =====
-      pdf.setFont('helvetica', 'bold');
+      pdf.setFont(undefined, 'bold');
       pdf.setFontSize(10);
       pdf.setTextColor(44, 62, 80);
       pdf.text('Key Insights', margin, yPosition);
       yPosition += 5;
 
       pdf.setFontSize(7);
-      pdf.setFont('helvetica', 'normal');
+      pdf.setFont(undefined, 'normal');
       pdf.setTextColor(80, 80, 80);
       const topCrop = Object.keys(cropDistribution).sort((a, b) => cropDistribution[b] - cropDistribution[a])[0] || 'N/A';
       const topDistrict = Object.keys(districtDistribution).sort((a, b) => districtDistribution[b] - districtDistribution[a])[0] || 'N/A';
@@ -270,7 +273,7 @@ yPosition += mapHeight + 10;
       }
 
       // ===== FIELD DETAILS TABLE =====
-      pdf.setFont('helvetica', 'bold');
+      pdf.setFont(undefined, 'bold');
       pdf.setFontSize(10);
       pdf.setTextColor(44, 62, 80);
       pdf.text('Field Details', margin, yPosition);
@@ -289,7 +292,7 @@ yPosition += mapHeight + 10;
       
       pdf.setTextColor(255, 255, 255);
       pdf.setFontSize(7);
-      pdf.setFont('helvetica', 'bold');
+      pdf.setFont(undefined, 'bold');
       headers.forEach((header) => {
         const idx = headers.indexOf(header);
         pdf.text(header, colX[idx], yPosition, { maxWidth: 8 });
@@ -299,7 +302,7 @@ yPosition += mapHeight + 10;
 
       // Data rows
       pdf.setTextColor(50, 50, 50);
-      pdf.setFont('helvetica', 'normal');
+      pdf.setFont(undefined, 'normal');
       pdf.setFontSize(6.5);
 
       filteredFields.forEach((field, index) => {
@@ -316,14 +319,14 @@ yPosition += mapHeight + 10;
           pdf.rect(margin, yPosition - 3, contentWidth, 6);
           pdf.setTextColor(255, 255, 255);
           pdf.setFontSize(7);
-          pdf.setFont('helvetica', 'bold');
+          pdf.setFont(undefined, 'bold');
           headers.forEach((header) => {
             const idx = headers.indexOf(header);
             pdf.text(header, colX[idx], yPosition, { maxWidth: 8 });
           });
           yPosition += 6;
           pdf.setTextColor(50, 50, 50);
-          pdf.setFont('helvetica', 'normal');
+          pdf.setFont(undefined, 'normal');
           pdf.setFontSize(6.5);
         }
 
@@ -347,7 +350,7 @@ yPosition += mapHeight + 10;
           field.village.substring(0, 7),
           field.district.substring(0, 7),
           'Active',
-          '-',
+          field.survey_number,
           ''
         ];
 

@@ -18,11 +18,6 @@ func NewGISService(db *sql.DB) *GISService {
 	return &GISService{db: db}
 }
 
-type Geometry struct {
-    Type        string          `json:"type"`
-    Coordinates [][][]float64   `json:"coordinates"`
-}
-
 // GetAllFields returns all fields with their GIS data
 func (s *GISService) GetAllFields() ([]models.FieldResponse, error) {
 	query := `
@@ -32,13 +27,13 @@ func (s *GISService) GetAllFields() ([]models.FieldResponse, error) {
 			f.name,
 			lp.crop_type,
 			lp.acreage_ha,
-			lp.geometry,
+			lp.coordinates,
 			lp.village,
 			lp.district,
 			f.state
 		FROM land_plots lp
 		JOIN farmers f ON lp.farmer_id = f.id
-		WHERE lp.geometry IS NOT NULL
+		WHERE lp.coordinates IS NOT NULL
 		ORDER BY f.name, lp.crop_type
 	`
 
@@ -69,36 +64,13 @@ func (s *GISService) GetAllFields() ([]models.FieldResponse, error) {
 			return nil, fmt.Errorf("failed to scan field: %w", err)
 		}
 
-		// Parse coordinates JSON
-		// if coordJSON.Valid {
-		// 	var coords [][]float64
-		// 	if err := json.Unmarshal([]byte(coordJSON.String), &coords); err != nil {
-		// 		return nil, fmt.Errorf("failed to parse coordinates: %w", err)
-		// 	}
-		// 	f.Coordinates = coords
-		// }
 		if coordJSON.Valid {
-    var geo Geometry
-
-    if err := json.Unmarshal([]byte(coordJSON.String), &geo); err != nil {
-        return nil, fmt.Errorf("failed to parse geometry: %w", err)
-    }
-
-    if len(geo.Coordinates) > 0 {
-        var coords [][]float64
-
-        for _, point := range geo.Coordinates[0] {
-            if len(point) >= 2 {
-                coords = append(coords, []float64{
-                    point[1], // latitude
-                    point[0], // longitude
-                })
-            }
-        }
-
-        f.Coordinates = coords
-    }
-}
+			var coords [][]float64
+			if err := json.Unmarshal([]byte(coordJSON.String), &coords); err != nil {
+				return nil, fmt.Errorf("failed to parse coordinates: %w", err)
+			}
+			f.Coordinates = coords
+		}
 
 		fields = append(fields, f)
 	}
@@ -119,13 +91,13 @@ func (s *GISService) GetFieldsByFarmer(farmerID string) ([]models.FieldResponse,
 			f.name,
 			lp.crop_type,
 			lp.acreage_ha,
-			lp.geometry,
+			lp.coordinates,
 			lp.village,
 			lp.district,
 			f.state
 		FROM land_plots lp
 		JOIN farmers f ON lp.farmer_id = f.id
-		WHERE lp.farmer_id = ? AND lp.geometry IS NOT NULL
+		WHERE lp.farmer_id = ? AND lp.coordinates IS NOT NULL
 		ORDER BY lp.crop_type
 	`
 
@@ -179,13 +151,13 @@ func (s *GISService) GetFieldsByDistrict(district string) ([]models.FieldRespons
 			f.name,
 			lp.crop_type,
 			lp.acreage_ha,
-			lp.geometry,
+			lp.coordinates,
 			lp.village,
 			lp.district,
 			f.state
 		FROM land_plots lp
 		JOIN farmers f ON lp.farmer_id = f.id
-		WHERE lp.district = ? AND lp.geometry IS NOT NULL
+		WHERE lp.district = ? AND lp.coordinates IS NOT NULL
 		ORDER BY f.name
 	`
 
@@ -302,45 +274,4 @@ func (s *GISService) UpdateFieldCoordinates(fieldID string, coordinates [][]floa
 	}
 
 	return nil
-}
-
-
-func (s *GISService) GetFieldByID(fieldID string) (*models.FieldResponse, error) {
-
-	query := `
-		SELECT
-			lp.id,
-			lp.farmer_id,
-			f.name,
-			lp.crop_type,
-			lp.acreage_ha,
-			lp.geometry,
-			lp.village,
-			lp.district,
-			f.state
-		FROM land_plots lp
-		JOIN farmers f ON lp.farmer_id = f.id
-		WHERE lp.id = ?
-	`
-
-	var field models.FieldResponse
-	var coordJSON sql.NullString
-
-	err := s.db.QueryRow(query, fieldID).Scan(
-		&field.ID,
-		&field.FarmerID,
-		&field.FarmerName,
-		&field.CropType,
-		&field.AreaAcres,
-		&coordJSON,
-		&field.Village,
-		&field.District,
-		&field.State,
-	)
-
-	if err != nil {
-		return nil, err
-	}
-
-	return &field, nil
 }

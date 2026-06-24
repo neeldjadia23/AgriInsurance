@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Box, CircularProgress, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 import { MapContainer, TileLayer, useMap } from 'react-leaflet';
 import { gisService } from '../../services/gisService';
+import { ReportDownload } from './ReportDownload';
 import type { FieldData } from '../../types/field';
 import L from 'leaflet';
-import { ReportDownload } from './ReportDownload';
+
 const cropColors: Record<string, string> = {
   Rice: 'green',
   Wheat: 'gold',
@@ -98,7 +99,7 @@ function PolygonRenderer({ fields }: { fields: FieldData[] }) {
       try {
         const bounds = layerGroupRef.current!.getBounds();
         if (bounds.isValid && bounds.isValid()) {
-          // map.fitBounds(bounds, { padding: [30, 30], maxZoom: 18 });
+          map.fitBounds(bounds, { padding: [50, 50], maxZoom: 16 });
           console.log('✅ Map fitted to polygon bounds');
         } else {
           console.warn('⚠️ Bounds are not valid');
@@ -124,8 +125,6 @@ export function GISDashboard() {
   const [error, setError] = useState<string | null>(null);
   const mapRef = useRef<HTMLDivElement>(null);
 
-
-
   // useEffect(() => {
   //   gisService
   //     .getFields()
@@ -144,12 +143,9 @@ export function GISDashboard() {
   gisService
     .getFields()
     .then((response) => {
-      console.log("FULL RESPONSE:", response.data);
-
       const fieldData = response.data.fields;
 
-      console.log("FIELDS:", fieldData);
-      console.log("COUNT:", fieldData.length);
+      console.log('Fields loaded:', fieldData.length);
 
       setFields(fieldData);
     })
@@ -192,18 +188,11 @@ export function GISDashboard() {
         )}
       />
 
-      <Box
-  ref={mapRef}
-  sx={{
-    height: 560,
-    borderRadius: 2,
-    overflow: 'hidden',
-  }}
->
+      <Box ref={mapRef} sx={{ height: 560, borderRadius: 2, overflow: 'hidden' }}>
         {/* <MapContainer center={[18.75, 73.4]} zoom={12} style={{ height: '100%', width: '100%' }}> */}
 <MapContainer
-  center={[18.5870, 73.6944]}
-  zoom={17}
+  center={[18.5814, 73.6897]}
+  zoom={15}
   style={{ height: '100%', width: '100%' }}
 >
           <TileLayer 

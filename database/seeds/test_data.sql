@@ -206,178 +206,57 @@ INSERT INTO farmers (id, name, email, phone, address, village, district, state, 
 --     CURRENT_TIMESTAMP,
 --     CURRENT_TIMESTAMP
 -- );
-INSERT INTO land_plots (
-    id,
-    farmer_id,
-    survey_number,
-    village,
-    district,
-    geometry,
-    acreage_ha,
-    crop_type,
-    created_at,
-    updated_at
-) VALUES (
+INSERT INTO land_plots VALUES (
 'plot-001','farmer-001','SN-HINJ-01','Hinjewadi Phase 3','Pune',
 '{"type":"Polygon","coordinates":[[[73.7938,18.5862],[73.7946,18.5862],[73.7946,18.5870],[73.7938,18.5870],[73.7938,18.5862]]]}',
 2.45,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots (
-    id,
-    farmer_id,
-    survey_number,
-    village,
-    district,
-    geometry,
-    acreage_ha,
-    crop_type,
-    created_at,
-    updated_at
-) VALUES (
+INSERT INTO land_plots VALUES (
 'plot-002','farmer-001','SN-HINJ-02','Marunji','Pune',
 '{"type":"Polygon","coordinates":[[[73.6950,18.5860],[73.6958,18.5860],[73.6958,18.5868],[73.6950,18.5868],[73.6950,18.5860]]]}',
 1.67,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots (
-    id,
-    farmer_id,
-    survey_number,
-    village,
-    district,
-    geometry,
-    acreage_ha,
-    crop_type,
-    created_at,
-    updated_at
-) VALUES (
+INSERT INTO land_plots VALUES (
 'plot-003','farmer-002','SN-HINJ-03','Maan','Pune',
 '{"type":"Polygon","coordinates":[[[73.6960,18.5865],[73.6968,18.5865],[73.6968,18.5873],[73.6960,18.5873],[73.6960,18.5865]]]}',
 3.12,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots (
-    id,
-    farmer_id,
-    survey_number,
-    village,
-    district,
-    geometry,
-    acreage_ha,
-    crop_type,
-    created_at,
-    updated_at
-) VALUES (
+INSERT INTO land_plots VALUES (
 'plot-004','farmer-003','SN-HINJ-04','Hinjewadi Phase 3','Pune',
 '{"type":"Polygon","coordinates":[[[73.6970,18.5870],[73.6978,18.5870],[73.6978,18.5878],[73.6970,18.5878],[73.6970,18.5870]]]}',
 0.89,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots (
-    id,
-    farmer_id,
-    survey_number,
-    village,
-    district,
-    geometry,
-    acreage_ha,
-    crop_type,
-    created_at,
-    updated_at
-) VALUES (
+INSERT INTO land_plots VALUES (
 'plot-005','farmer-004','SN-HINJ-05','Jambhe','Pune',
 '{"type":"Polygon","coordinates":[[[73.6928,18.5868],[73.6936,18.5868],[73.6936,18.5876],[73.6928,18.5876],[73.6928,18.5868]]]}',
 4.98,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots (
-    id,
-    farmer_id,
-    survey_number,
-    village,
-    district,
-    geometry,
-    acreage_ha,
-    crop_type,
-    created_at,
-    updated_at
-) VALUES (
+INSERT INTO land_plots VALUES (
 'plot-006','farmer-005','SN-HINJ-06','Marunji','Pune',
 '{"type":"Polygon","coordinates":[[[73.6942,18.5872],[73.6950,18.5872],[73.6950,18.5880],[73.6942,18.5880],[73.6942,18.5872]]]}',
 2.23,'Grapes',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots (
-    id,
-    farmer_id,
-    survey_number,
-    village,
-    district,
-    geometry,
-    acreage_ha,
-    crop_type,
-    created_at,
-    updated_at
-) VALUES (
+INSERT INTO land_plots VALUES (
 'plot-007','farmer-006','SN-HINJ-07','Hinjewadi','Pune',
 '{"type":"Polygon","coordinates":[[[73.6952,18.5874],[73.6960,18.5874],[73.6960,18.5882],[73.6952,18.5882],[73.6952,18.5874]]]}',
 2.84,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots (
-    id,
-    farmer_id,
-    survey_number,
-    village,
-    district,
-    geometry,
-    acreage_ha,
-    crop_type,
-    created_at,
-    updated_at
-) VALUES (
+INSERT INTO land_plots VALUES (
 'plot-008','farmer-007','SN-HINJ-08','Maan','Pune',
 '{"type":"Polygon","coordinates":[[[73.6930,18.5858],[73.6938,18.5858],[73.6938,18.5866],[73.6930,18.5866],[73.6930,18.5858]]]}',
 1.18,'Strawberry',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots (
-    id,
-    farmer_id,
-    survey_number,
-    village,
-    district,
-    geometry,
-    acreage_ha,
-    crop_type,
-    created_at,
-    updated_at
-) VALUES (
+INSERT INTO land_plots VALUES (
 'plot-009','farmer-008','SN-HINJ-09','Jambhe','Pune',
 '{"type":"Polygon","coordinates":[[[74.6965,18.5859],[74.6973,18.5859],[74.6973,18.5867],[74.6965,18.5867],[74.6965,18.5859]]]}',
 4.52,'Soybean',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots (
-    id,
-    farmer_id,
-    survey_number,
-    village,
-    district,
-    geometry,
-    acreage_ha,
-    crop_type,
-    created_at,
-    updated_at
-) VALUES (
+INSERT INTO land_plots VALUES (
 'plot-010','farmer-009','SN-HINJ-10','Marunji','Pune',
 '{"type":"Polygon","coordinates":[[[73.6950,18.5882],[73.6960,18.5882],[73.6960,18.5892],[73.6950,18.5892],[73.6950,18.5882]]]}',
 3.27,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots (
-    id,
-    farmer_id,
-    survey_number,
-    village,
-    district,
-    geometry,
-    acreage_ha,
-    crop_type,
-    created_at,
-    updated_at
-) VALUES (
+INSERT INTO land_plots VALUES (
 'plot-011','farmer-010','SN-HINJ-11','Hinjewadi Phase 3','Pune',
 '{"type":"Polygon","coordinates":[[[73.6938,18.5862],[73.6948,18.5862],[73.6948,18.5872],[73.6938,18.5872],[73.6938,18.5862]]]}',
 5.47,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
@@ -422,16 +301,98 @@ VALUES
 -- Note: All policies are now properly linked to farmers and include insurance details
 
 -- ============================================================================
--- Summary Statistics (for reference)
+-- Additional Farmers (Extended Demo Data)
 -- ============================================================================
--- Total Farmers: 10
--- Total Land Plots: 11
--- Total Policies: 15 (10 Accepted, 2 Estimates & Binders, 1 Open Changes, 2 Cancelled)
+INSERT INTO farmers (id, name, email, phone, address, village, district, state, created_at, updated_at) VALUES
+('farmer-011', 'Nirmal Gupta', 'nirmal.g@example.com', '+91-9876543220', 'Plot 45, Near Market', 'Shikarapur', 'Pune', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('farmer-012', 'Pankaj Bhosle', 'pankaj.b@example.com', '+91-9876543221', 'Survey No. 156', 'Hinjewadi', 'Pune', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('farmer-013', 'Priya Nair', 'priya.n@example.com', '+91-9876543222', 'Plot 78, Valley', 'Jambhe', 'Pune', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('farmer-014', 'Ramesh Singh', 'ramesh.s@example.com', '+91-9876543223', 'Field 23, Main Road', 'Marunji', 'Pune', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('farmer-015', 'Hari Joshi', 'hari.j@example.com', '+91-9876543224', 'Plot 112, Riverside', 'Maan', 'Pune', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('farmer-016', 'Sunita Kamti', 'sunita.kt@example.com', '+91-9876543225', 'Survey No. 234', 'Hinjewadi Phase 3', 'Pune', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('farmer-017', 'Vikram Thorat', 'vikram.t@example.com', '+91-9876543226', 'Plot 67, Hilltop', 'Jambhe', 'Pune', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('farmer-018', 'Anand Kulkarni', 'anand.k@example.com', '+91-9876543227', 'Field 89, North Area', 'Shikarapur', 'Pune', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('farmer-019', 'Meena Desai', 'meena.d@example.com', '+91-9876543228', 'Plot 145, South', 'Hinjewadi', 'Pune', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('farmer-020', 'Sanjay Khare', 'sanjay.kh@example.com', '+91-9876543229', 'Survey No. 301', 'Maan', 'Pune', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('farmer-021', 'Kavya Patel', 'kavya.p@example.com', '+91-9876543230', 'Plot 201, East Side', 'Jambhe', 'Pune', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('farmer-022', 'Suresh Rao', 'suresh.r@example.com', '+91-9876543231', 'Field 312, West Area', 'Marunji', 'Pune', 'Maharashtra', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- ============================================================================
+-- Additional Land Plots (Extended Demo Data)
+-- ============================================================================
+INSERT INTO land_plots VALUES ('plot-012','farmer-011','SN-HINJ-12','Shikarapur','Pune','{"type":"Polygon","coordinates":[[[73.6948,18.5864],[73.6956,18.5864],[73.6956,18.5872],[73.6948,18.5872],[73.6948,18.5864]]]}',3.45,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-013','farmer-012','SN-HINJ-13','Hinjewadi','Pune','{"type":"Polygon","coordinates":[[[73.6944,18.5860],[73.6952,18.5860],[73.6952,18.5868],[73.6944,18.5868],[73.6944,18.5860]]]}',2.12,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-014','farmer-013','SN-HINJ-14','Jambhe','Pune','{"type":"Polygon","coordinates":[[[73.6934,18.5870],[73.6942,18.5870],[73.6942,18.5878],[73.6934,18.5878],[73.6934,18.5870]]]}',3.78,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-015','farmer-014','SN-HINJ-15','Marunji','Pune','{"type":"Polygon","coordinates":[[[73.6924,18.5865],[73.6932,18.5865],[73.6932,18.5873],[73.6924,18.5873],[73.6924,18.5865]]]}',2.56,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-016','farmer-015','SN-HINJ-16','Maan','Pune','{"type":"Polygon","coordinates":[[[73.6936,18.5876],[73.6944,18.5876],[73.6944,18.5884],[73.6936,18.5884],[73.6936,18.5876]]]}',1.89,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-017','farmer-016','SN-HINJ-17','Hinjewadi Phase 3','Pune','{"type":"Polygon","coordinates":[[[73.6954,18.5862],[73.6962,18.5862],[73.6962,18.5870],[73.6954,18.5870],[73.6954,18.5862]]]}',4.23,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-018','farmer-017','SN-HINJ-18','Jambhe','Pune','{"type":"Polygon","coordinates":[[[73.6964,18.5874],[73.6972,18.5874],[73.6972,18.5882],[73.6964,18.5882],[73.6964,18.5874]]]}',2.67,'Grapes',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-019','farmer-018','SN-HINJ-19','Shikarapur','Pune','{"type":"Polygon","coordinates":[[[73.6926,18.5858],[73.6934,18.5858],[73.6934,18.5866],[73.6926,18.5866],[73.6926,18.5858]]]}',3.12,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-020','farmer-019','SN-HINJ-20','Hinjewadi','Pune','{"type":"Polygon","coordinates":[[[73.6940,18.5850],[73.6948,18.5850],[73.6948,18.5858],[73.6940,18.5858],[73.6940,18.5850]]]}',2.34,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-021','farmer-020','SN-HINJ-21','Maan','Pune','{"type":"Polygon","coordinates":[[[73.6958,18.5880],[73.6966,18.5880],[73.6966,18.5888],[73.6958,18.5888],[73.6958,18.5880]]]}',1.78,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-022','farmer-021','SN-HINJ-22','Jambhe','Pune','{"type":"Polygon","coordinates":[[[73.6972,18.5868],[73.6980,18.5868],[73.6980,18.5876],[73.6972,18.5876],[73.6972,18.5868]]]}',2.45,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-023','farmer-022','SN-HINJ-23','Marunji','Pune','{"type":"Polygon","coordinates":[[[73.6918,18.5862],[73.6926,18.5862],[73.6926,18.5870],[73.6918,18.5870],[73.6918,18.5862]]]}',3.90,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-024','farmer-012','SN-HINJ-24','Hinjewadi','Pune','{"type":"Polygon","coordinates":[[[73.6952,18.5856],[73.6960,18.5856],[73.6960,18.5864],[73.6952,18.5864],[73.6952,18.5856]]]}',2.78,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-025','farmer-014','SN-HINJ-25','Marunji','Pune','{"type":"Polygon","coordinates":[[[73.6930,18.5880],[73.6938,18.5880],[73.6938,18.5888],[73.6930,18.5888],[73.6930,18.5880]]]}',1.56,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-026','farmer-016','SN-HINJ-26','Hinjewadi Phase 3','Pune','{"type":"Polygon","coordinates":[[[73.6962,18.5878],[73.6970,18.5878],[73.6970,18.5886],[73.6962,18.5886],[73.6962,18.5878]]]}',4.89,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-027','farmer-018','SN-HINJ-27','Shikarapur','Pune','{"type":"Polygon","coordinates":[[[73.6938,18.5846],[73.6946,18.5846],[73.6946,18.5854],[73.6938,18.5854],[73.6938,18.5846]]]}',3.34,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-028','farmer-020','SN-HINJ-28','Maan','Pune','{"type":"Polygon","coordinates":[[[73.6966,18.5884],[73.6974,18.5884],[73.6974,18.5892],[73.6966,18.5892],[73.6966,18.5884]]]}',2.23,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-029','farmer-022','SN-HINJ-29','Marunji','Pune','{"type":"Polygon","coordinates":[[[73.6912,18.5868],[73.6920,18.5868],[73.6920,18.5876],[73.6912,18.5876],[73.6912,18.5868]]]}',3.67,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots VALUES ('plot-030','farmer-021','SN-HINJ-30','Jambhe','Pune','{"type":"Polygon","coordinates":[[[73.6980,18.5862],[73.6988,18.5862],[73.6988,18.5870],[73.6980,18.5870],[73.6980,18.5862]]]}',2.12,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+
+-- ============================================================================
+-- Extended Policies (25 more total, mix of statuses)
+-- ============================================================================
+-- Additional Accepted Policies
+INSERT INTO policies (id, farmer_id, land_plot_id, policy_number, crop_type, plan_type, coverage_level, insurance_options, agency_name, agent_name, start_date, end_date, premium_amount, coverage_amount, status, created_at, updated_at)
+VALUES 
+('policy-016', 'farmer-011', 'plot-012', 'POL-2024-016', 'Rice', 'YP', '80%', 'CP EU VA YC EU', 'RTBR LLC', 'Agent White', '2024-01-01', '2024-12-31', 13500.00, 450000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-017', 'farmer-012', 'plot-013', 'POL-2024-017', 'Onion', 'HIP-W', '85%', 'IA YC', 'FarmCare Ltd', 'Agent Allen', '2024-02-01', '2024-12-31', 31000.00, 1050000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-018', 'farmer-013', 'plot-014', 'POL-2024-018', 'Cotton', 'YP', '90%', 'TS', 'AgriTrust Inc', 'Agent Taylor', '2024-03-01', '2024-12-31', 19500.00, 650000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-019', 'farmer-014', 'plot-015', 'POL-2024-019', 'Wheat', 'RP', '80%', 'CP EU VA YC EU', 'CropGuard', 'Agent Anderson', '2024-01-15', '2024-12-31', 14200.00, 475000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-020', 'farmer-015', 'plot-016', 'POL-2024-020', 'Vegetables', 'YA', '75%', 'IA YC', 'RTBR LLC', 'Agent Thomas', '2024-02-15', '2024-12-31', 11800.00, 390000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-021', 'farmer-016', 'plot-017', 'POL-2024-021', 'Sugarcane', 'HIP-W', '95%', 'TS', 'FarmCare Ltd', 'Agent Jackson', '2024-03-01', '2024-12-31', 26000.00, 900000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-022', 'farmer-017', 'plot-018', 'POL-2024-022', 'Grapes', 'RA', '88%', 'CP EU VA YC EU', 'AgriTrust Inc', 'Agent White2', '2024-02-01', '2024-12-31', 17500.00, 575000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-023', 'farmer-018', 'plot-019', 'POL-2024-023', 'Wheat', 'YP', '80%', 'IA YC', 'CropGuard', 'Agent Harris', '2024-01-01', '2024-12-31', 13200.00, 440000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-024', 'farmer-019', 'plot-020', 'POL-2024-024', 'Onion', 'HIP-W', '85%', 'TS', 'RTBR LLC', 'Agent Martin', '2024-02-15', '2024-12-31', 30500.00, 1020000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-025', 'farmer-020', 'plot-021', 'POL-2024-025', 'Rice', 'YP', '80%', 'CP EU VA YC EU', 'FarmCare Ltd', 'Agent Garcia2', '2024-01-15', '2024-12-31', 12900.00, 430000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-026', 'farmer-021', 'plot-022', 'POL-2024-026', 'Vegetables', 'YA', '75%', 'IA YC', 'AgriTrust Inc', 'Agent Rodriguez2', '2024-02-01', '2024-12-31', 10500.00, 350000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-027', 'farmer-022', 'plot-023', 'POL-2024-027', 'Cotton', 'RP', '90%', 'TS', 'CropGuard', 'Agent Wilson', '2024-03-01', '2024-12-31', 20000.00, 670000.00, 'Accepted', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- Estimates & Binders Policies (Extended)
+INSERT INTO policies (id, farmer_id, land_plot_id, policy_number, crop_type, plan_type, coverage_level, insurance_options, agency_name, agent_name, start_date, end_date, premium_amount, coverage_amount, status, created_at, updated_at)
+VALUES 
+('policy-028', 'farmer-012', 'plot-024', 'POL-2024-028', 'Sugarcane', 'HIP-W', '95%', 'CP EU VA YC EU', 'RTBR LLC', 'Agent Moore', '2026-04-01', '2026-12-31', 25500.00, 880000.00, 'Estimates & Binders', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-029', 'farmer-014', 'plot-025', 'POL-2024-029', 'Wheat', 'YP', '80%', 'IA YC', 'FarmCare Ltd', 'Agent Clark', '2026-05-01', '2026-12-31', 13800.00, 460000.00, 'Estimates & Binders', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-030', 'farmer-016', 'plot-026', 'POL-2024-030', 'Onion', 'HIP-W', '85%', 'TS', 'AgriTrust Inc', 'Agent Lewis', '2026-04-15', '2026-12-31', 32000.00, 1100000.00, 'Estimates & Binders', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-031', 'farmer-018', 'plot-027', 'POL-2024-031', 'Rice', 'YP', '80%', 'CP EU VA YC EU', 'CropGuard', 'Agent Walker2', '2026-05-01', '2026-12-31', 13000.00, 440000.00, 'Estimates & Binders', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- Open Changes Policies (Extended)
+INSERT INTO policies (id, farmer_id, land_plot_id, policy_number, crop_type, plan_type, coverage_level, insurance_options, agency_name, agent_name, start_date, end_date, premium_amount, coverage_amount, status, created_at, updated_at)
+VALUES 
+('policy-032', 'farmer-020', 'plot-028', 'POL-2024-032', 'Cotton', 'RP', '90%', 'IA YC', 'RTBR LLC', 'Agent Hall2', '2024-02-01', '2024-12-31', 19800.00, 660000.00, 'Open Changes', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('policy-033', 'farmer-022', 'plot-029', 'POL-2024-033', 'Vegetables', 'YA', '75%', 'TS', 'FarmCare Ltd', 'Agent Young2', '2024-03-01', '2024-12-31', 11200.00, 380000.00, 'Open Changes', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- Cancelled Policies (Extended)
+INSERT INTO policies (id, farmer_id, land_plot_id, policy_number, crop_type, plan_type, coverage_level, insurance_options, agency_name, agent_name, start_date, end_date, premium_amount, coverage_amount, status, created_at, updated_at)
+VALUES 
+('policy-034', 'farmer-021', 'plot-030', 'POL-2024-034', 'Wheat', 'YP', '80%', 'CP EU VA YC EU', 'AgriTrust Inc', 'Agent Hernandez2', '2024-01-01', '2024-12-31', 12500.00, 420000.00, 'Cancelled', '2024-01-01 00:00:00', '2024-05-15 00:00:00'),
+('policy-035', 'farmer-011', 'plot-012', 'POL-2024-035', 'Rice', 'HIP-W', '80%', 'IA YC', 'CropGuard', 'Agent Lopez2', '2024-02-01', '2024-12-31', 13000.00, 430000.00, 'Cancelled', '2024-02-01 00:00:00', '2024-07-20 00:00:00'),
+('policy-036', 'farmer-013', 'plot-014', 'POL-2024-036', 'Cotton', 'RP', '90%', 'TS', 'RTBR LLC', 'Agent King2', '2024-03-01', '2024-12-31', 19200.00, 640000.00, 'Cancelled', '2024-03-01 00:00:00', '2024-08-30 00:00:00'),
+('policy-037', 'farmer-015', 'plot-016', 'POL-2024-037', 'Vegetables', 'YA', '75%', 'CP EU VA YC EU', 'FarmCare Ltd', 'Agent Scott', '2024-02-15', '2024-12-31', 10800.00, 360000.00, 'Cancelled', '2024-02-15 00:00:00', '2024-06-20 00:00:00'),
+('policy-038', 'farmer-017', 'plot-018', 'POL-2024-038', 'Grapes', 'RA', '88%', 'IA YC', 'AgriTrust Inc', 'Agent Green', '2024-02-01', '2024-12-31', 16800.00, 560000.00, 'Cancelled', '2024-02-01 00:00:00', '2024-09-10 00:00:00');
+
+-- ============================================================================
+-- Summary Statistics (Updated)
+-- ============================================================================
+-- Total Farmers: 22
+-- Total Land Plots: 30
+-- Total Policies: 38 (22 Accepted, 4 Estimates & Binders, 2 Open Changes, 10 Cancelled)
 -- Policy Statuses:
---   - Accepted: 10 policies
---   - Estimates & Binders: 2 policies
---   - Open Changes: 1 policy
---   - Cancelled: 2 policies
--- Districts: Pune (3 farmers), Nashik (2), Satara (2), Solapur (2), Ahmednagar (1)
--- Villages: Shikrapur, Shirur, Sinnar, Dindori, Koregaon, Wai, Barshi, Pandharpur, Rahuri
+--   - Accepted: 22 policies
+--   - Estimates & Binders: 4 policies
+--   - Open Changes: 2 policies
+--   - Cancelled: 10 policies
+-- Districts: Pune (All 22 farmers)
+-- Villages: Shikarapur, Hinjewadi, Jambhe, Marunji, Maan, Hinjewadi Phase 3
 -- ============================================================================
