@@ -46,79 +46,79 @@ INSERT INTO farmers (id, name, email, phone, address, village, district, state, 
 -- ============================================================================
 
 -- Farmer 001: Rajesh Patil - 3 plots
-INSERT INTO land_plots VALUES
-('plot-001','farmer-001','SN-HJ-001','Hinjewadi','Pune','{type:Polygon}',2.5,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('plot-002','farmer-001','SN-HJ-002','Hinjewadi','Pune','{type:Polygon}',1.8,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('plot-003','farmer-001','SN-HJ-003','Hinjewadi','Pune','{type:Polygon}',3.2,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES
+('plot-001','farmer-001','SN-HJ-001','Hinjewadi','Pune','POLYGON((0 0))',2.5,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('plot-002','farmer-001','SN-HJ-002','Hinjewadi','Pune','POLYGON((0 0))',1.8,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('plot-003','farmer-001','SN-HJ-003','Hinjewadi','Pune','POLYGON((0 0))',3.2,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 -- Farmer 002: Sanjay Deshmukh - 2 plots
-INSERT INTO land_plots VALUES
-('plot-004','farmer-002','SN-HJ-004','Hinjewadi','Pune','{type:Polygon}',2.1,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('plot-005','farmer-002','SN-HJ-005','Hinjewadi','Pune','{type:Polygon}',1.9,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES
+('plot-004','farmer-002','SN-HJ-004','Hinjewadi','Pune','POLYGON((0 0))',2.1,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('plot-005','farmer-002','SN-HJ-005','Hinjewadi','Pune','POLYGON((0 0))',1.9,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 -- Farmer 003: Meera Jadhav - 2 plots
-INSERT INTO land_plots VALUES
-('plot-006','farmer-003','SN-HJ-006','Hinjewadi','Pune','{type:Polygon}',2.7,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('plot-007','farmer-003','SN-HJ-007','Hinjewadi','Pune','{type:Polygon}',1.5,'Grapes',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES
+('plot-006','farmer-003','SN-HJ-006','Hinjewadi','Pune','POLYGON((0 0))',2.7,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('plot-007','farmer-003','SN-HJ-007','Hinjewadi','Pune','POLYGON((0 0))',1.5,'Grapes',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 -- Farmer 004: Prakash Bhosale - 2 plots
-INSERT INTO land_plots VALUES
-('plot-008','farmer-004','SN-HJ-008','Hinjewadi','Pune','{type:Polygon}',3.5,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('plot-009','farmer-004','SN-HJ-009','Hinjewadi','Pune','{type:Polygon}',2.3,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES
+('plot-008','farmer-004','SN-HJ-008','Hinjewadi','Pune','POLYGON((0 0))',3.5,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('plot-009','farmer-004','SN-HJ-009','Hinjewadi','Pune','POLYGON((0 0))',2.3,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 -- Farmer 005: Anita Kulkarni - 3 plots
-INSERT INTO land_plots VALUES
-('plot-010','farmer-005','SN-MR-001','Marunji','Pune','{type:Polygon}',2.4,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('plot-011','farmer-005','SN-MR-002','Marunji','Pune','{type:Polygon}',2.2,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('plot-012','farmer-005','SN-MR-003','Marunji','Pune','{type:Polygon}',1.9,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES
+('plot-010','farmer-005','SN-MR-001','Marunji','Pune','POLYGON((0 0))',2.4,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('plot-011','farmer-005','SN-MR-002','Marunji','Pune','POLYGON((0 0))',2.2,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('plot-012','farmer-005','SN-MR-003','Marunji','Pune','POLYGON((0 0))',1.9,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 -- Farmer 006: Vishwas Thorat - 2 plots
-INSERT INTO land_plots VALUES
-('plot-013','farmer-006','SN-KH-001','Kharadi','Pune','{type:Polygon}',2.8,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('plot-014','farmer-006','SN-KH-002','Kharadi','Pune','{type:Polygon}',2.0,'Soybean',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES
+('plot-013','farmer-006','SN-KH-001','Kharadi','Pune','POLYGON((0 0))',2.8,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('plot-014','farmer-006','SN-KH-002','Kharadi','Pune','POLYGON((0 0))',2.0,'Soybean',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 -- Farmer 007: Lata Shinde - 2 plots
-INSERT INTO land_plots VALUES
-('plot-015','farmer-007','SN-MR-004','Marunji','Pune','{type:Polygon}',1.6,'Grapes',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('plot-016','farmer-007','SN-MR-005','Marunji','Pune','{type:Polygon}',2.9,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES
+('plot-015','farmer-007','SN-MR-004','Marunji','Pune','POLYGON((0 0))',1.6,'Grapes',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('plot-016','farmer-007','SN-MR-005','Marunji','Pune','POLYGON((0 0))',2.9,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 -- Farmer 008: Ganesh Pawar - 2 plots
-INSERT INTO land_plots VALUES
-('plot-017','farmer-008','SN-MN-001','Maan','Pune','{type:Polygon}',3.3,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('plot-018','farmer-008','SN-MN-002','Maan','Pune','{type:Polygon}',2.6,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES
+('plot-017','farmer-008','SN-MN-001','Maan','Pune','POLYGON((0 0))',3.3,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('plot-018','farmer-008','SN-MN-002','Maan','Pune','POLYGON((0 0))',2.6,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 -- Farmer 009: Sunita Kamble - 2 plots
-INSERT INTO land_plots VALUES
-('plot-019','farmer-009','SN-MN-003','Maan','Pune','{type:Polygon}',2.2,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('plot-020','farmer-009','SN-MN-004','Maan','Pune','{type:Polygon}',1.8,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES
+('plot-019','farmer-009','SN-MN-003','Maan','Pune','POLYGON((0 0))',2.2,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('plot-020','farmer-009','SN-MN-004','Maan','Pune','POLYGON((0 0))',1.8,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 -- Farmer 010: Deepak Gaikwad - 2 plots
-INSERT INTO land_plots VALUES
-('plot-021','farmer-010','SN-MN-005','Maan','Pune','{type:Polygon}',3.1,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('plot-022','farmer-010','SN-MN-006','Maan','Pune','{type:Polygon}',2.4,'Soybean',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES
+('plot-021','farmer-010','SN-MN-005','Maan','Pune','POLYGON((0 0))',3.1,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('plot-022','farmer-010','SN-MN-006','Maan','Pune','POLYGON((0 0))',2.4,'Soybean',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 -- Farmer 011: Hari Joshi - 2 plots
-INSERT INTO land_plots VALUES
-('plot-023','farmer-011','SN-JB-001','Jambhe','Pune','{type:Polygon}',2.5,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('plot-024','farmer-011','SN-JB-002','Jambhe','Pune','{type:Polygon}',1.9,'Grapes',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES
+('plot-023','farmer-011','SN-JB-001','Jambhe','Pune','POLYGON((0 0))',2.5,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('plot-024','farmer-011','SN-JB-002','Jambhe','Pune','POLYGON((0 0))',1.9,'Grapes',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 -- Farmer 012: Priya Nair - 2 plots
-INSERT INTO land_plots VALUES
-('plot-025','farmer-012','SN-JB-003','Jambhe','Pune','{type:Polygon}',2.7,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('plot-026','farmer-012','SN-JB-004','Jambhe','Pune','{type:Polygon}',2.0,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES
+('plot-025','farmer-012','SN-JB-003','Jambhe','Pune','POLYGON((0 0))',2.7,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('plot-026','farmer-012','SN-JB-004','Jambhe','Pune','POLYGON((0 0))',2.0,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 -- Farmer 013: Ramesh Singh - 2 plots
-INSERT INTO land_plots VALUES
-('plot-027','farmer-013','SN-JB-005','Jambhe','Pune','{type:Polygon}',2.3,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
-('plot-028','farmer-013','SN-JB-006','Jambhe','Pune','{type:Polygon}',2.8,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES
+('plot-027','farmer-013','SN-JB-005','Jambhe','Pune','POLYGON((0 0))',2.3,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP),
+('plot-028','farmer-013','SN-JB-006','Jambhe','Pune','POLYGON((0 0))',2.8,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 -- Farmer 014: Ravi Patel - 1 plot
-INSERT INTO land_plots VALUES
-('plot-029','farmer-014','SN-SR-001','Shirur','Pune','{type:Polygon}',3.2,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES
+('plot-029','farmer-014','SN-SR-001','Shirur','Pune','POLYGON((0 0))',3.2,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 -- Farmer 015: Neha Gupta - 1 plot
-INSERT INTO land_plots VALUES
-('plot-030','farmer-015','SN-SK-001','Shikrapur','Pune','{type:Polygon}',2.6,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES
+('plot-030','farmer-015','SN-SK-001','Shikrapur','Pune','POLYGON((0 0))',2.6,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 -- ============================================================================
 -- Populate coordinates for all plots (centered around TCS Circle)

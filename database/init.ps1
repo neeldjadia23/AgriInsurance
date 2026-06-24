@@ -43,7 +43,7 @@ if (Test-Path $envPath) {
             }
         }
     }
-    Write-Color "✓ Environment variables loaded" "Green"
+    Write-Color "[OK] Environment variables loaded" "Green"
 }
 
 # Determine database path
@@ -71,14 +71,14 @@ Write-InfoMsg "Database path: $DBPath"
 if ($Clean -and (Test-Path $DBPath)) {
     Write-Color "Removing existing database..." "Yellow"
     Remove-Item $DBPath -Force
-    Write-Color "✓ Existing database removed" "Green"
+    Write-Color "[OK] Existing database removed" "Green"
 }
 
 # Create database file if it doesn't exist
 if (-not (Test-Path $DBPath)) {
     Write-InfoMsg "Creating new database file..."
     $null = New-Item -Path $DBPath -ItemType File
-    Write-Color "✓ Database file created" "Green"
+    Write-Color "[OK] Database file created" "Green"
 }
 
 # Check if sqlite3 is available
@@ -89,7 +89,7 @@ if (-not $sqliteCmd) {
     Write-Color "Download from: https://www.sqlite.org/download.html" "Yellow"
     exit 1
 }
-Write-Color "✓ sqlite3 found" "Green"
+Write-Color "[OK] sqlite3 found" "Green"
 
 # Apply migrations in sequence
 $migrations = @(
@@ -125,7 +125,7 @@ foreach ($migration in $migrations) {
                 Write-Host "  $_"
             }
         }
-        Write-Color "  ✓ $migration applied" "Green"
+        Write-Color "  [OK] $migration applied" "Green"
     }
     catch {
         Write-ErrorMsg "Failed to apply $migration : $_"
@@ -133,19 +133,19 @@ foreach ($migration in $migrations) {
     }
 }
 
-Write-Color "✓ All migrations applied successfully" "Green"
+Write-Color "[OK] All migrations applied successfully" "Green"
 
-# Load seed data
-$seedPath = Join-Path $migrationDir "..\seeds\test_data.sql"
+# Load seed data - Pune extended data
+$seedPath = Join-Path $migrationDir "..\seeds\pune_extended_data.sql"
 if (Test-Path $seedPath) {
-    Write-InfoMsg "Loading seed data..."
+    Write-InfoMsg "Loading Pune extended seed data..."
     try {
         & sqlite3 $DBPath ".read $seedPath" 2>&1 | ForEach-Object {
             if ($Verbose) {
                 Write-Host "  $_"
             }
         }
-        Write-Color "✓ Seed data loaded successfully" "Green"
+        Write-Color "[OK] Seed data loaded successfully" "Green"
     }
     catch {
         Write-ErrorMsg "Failed to load seed data: $_"
@@ -191,10 +191,10 @@ Write-Color "`nDatabase Location: $DBPath" "Yellow"
 
 # Display summary
 Write-Color "`nDatabase Summary:" "Cyan"
-Write-Color "  • 1 admin user" "White"
-Write-Color "  • 10 farmers across 5 districts" "White"
-Write-Color "  • 11 land plots (5 insured, 6 uninsured)" "White"
-Write-Color "  • 10 insurance policies (5 active, 3 expired, 2 cancelled)" "White"
-Write-Color "  • Ready for microservice testing" "White"
+Write-Color "  * 1 admin user" "White"
+Write-Color "  * 15 farmers in Pune district (Hinjewadi, Kharadi, Marunji, Maan, Jambhe, etc.)" "White"
+Write-Color "  * 30 land plots near Pune city (centered around TCS Circle 18.5814N, 73.6897E)" "White"
+Write-Color "  * 45 insurance policies with various statuses" "White"
+Write-Color "  * Ready for microservice testing" "White"
 
 exit 0
