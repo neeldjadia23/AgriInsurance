@@ -7,8 +7,8 @@ import (
 	"github.com/agrisompo/gis-report-service/internal/config"
 	"github.com/agrisompo/gis-report-service/internal/handlers"
 	"github.com/agrisompo/gis-report-service/internal/services"
-	"github.com/gin-gonic/gin"
 	sharedConfig "github.com/agrisompo/shared/config"
+	"github.com/gin-gonic/gin"
 )
 
 func main() {

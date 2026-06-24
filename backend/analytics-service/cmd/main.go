@@ -1,15 +1,14 @@
 package main
 
 import (
-	
 	"log"
 	"net/http"
 
 	"github.com/agrisompo/analytics-service/internal/config"
 	"github.com/agrisompo/analytics-service/internal/handlers"
 	"github.com/agrisompo/analytics-service/internal/services"
-	"github.com/gin-gonic/gin"
 	sharedConfig "github.com/agrisompo/shared/config"
+	"github.com/gin-gonic/gin"
 )
 
 func main() {
