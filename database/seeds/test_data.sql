@@ -206,57 +206,57 @@ INSERT INTO farmers (id, name, email, phone, address, village, district, state, 
 --     CURRENT_TIMESTAMP,
 --     CURRENT_TIMESTAMP
 -- );
-INSERT INTO land_plots VALUES (
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES (
 'plot-001','farmer-001','SN-HINJ-01','Hinjewadi Phase 3','Pune',
 '{"type":"Polygon","coordinates":[[[73.7938,18.5862],[73.7946,18.5862],[73.7946,18.5870],[73.7938,18.5870],[73.7938,18.5862]]]}',
 2.45,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots VALUES (
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES (
 'plot-002','farmer-001','SN-HINJ-02','Marunji','Pune',
 '{"type":"Polygon","coordinates":[[[73.6950,18.5860],[73.6958,18.5860],[73.6958,18.5868],[73.6950,18.5868],[73.6950,18.5860]]]}',
 1.67,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots VALUES (
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES (
 'plot-003','farmer-002','SN-HINJ-03','Maan','Pune',
 '{"type":"Polygon","coordinates":[[[73.6960,18.5865],[73.6968,18.5865],[73.6968,18.5873],[73.6960,18.5873],[73.6960,18.5865]]]}',
 3.12,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots VALUES (
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES (
 'plot-004','farmer-003','SN-HINJ-04','Hinjewadi Phase 3','Pune',
 '{"type":"Polygon","coordinates":[[[73.6970,18.5870],[73.6978,18.5870],[73.6978,18.5878],[73.6970,18.5878],[73.6970,18.5870]]]}',
 0.89,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots VALUES (
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES (
 'plot-005','farmer-004','SN-HINJ-05','Jambhe','Pune',
 '{"type":"Polygon","coordinates":[[[73.6928,18.5868],[73.6936,18.5868],[73.6936,18.5876],[73.6928,18.5876],[73.6928,18.5868]]]}',
 4.98,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots VALUES (
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES (
 'plot-006','farmer-005','SN-HINJ-06','Marunji','Pune',
 '{"type":"Polygon","coordinates":[[[73.6942,18.5872],[73.6950,18.5872],[73.6950,18.5880],[73.6942,18.5880],[73.6942,18.5872]]]}',
 2.23,'Grapes',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots VALUES (
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES (
 'plot-007','farmer-006','SN-HINJ-07','Hinjewadi','Pune',
 '{"type":"Polygon","coordinates":[[[73.6952,18.5874],[73.6960,18.5874],[73.6960,18.5882],[73.6952,18.5882],[73.6952,18.5874]]]}',
 2.84,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots VALUES (
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES (
 'plot-008','farmer-007','SN-HINJ-08','Maan','Pune',
 '{"type":"Polygon","coordinates":[[[73.6930,18.5858],[73.6938,18.5858],[73.6938,18.5866],[73.6930,18.5866],[73.6930,18.5858]]]}',
 1.18,'Strawberry',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots VALUES (
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES (
 'plot-009','farmer-008','SN-HINJ-09','Jambhe','Pune',
 '{"type":"Polygon","coordinates":[[[74.6965,18.5859],[74.6973,18.5859],[74.6973,18.5867],[74.6965,18.5867],[74.6965,18.5859]]]}',
 4.52,'Soybean',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots VALUES (
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES (
 'plot-010','farmer-009','SN-HINJ-10','Marunji','Pune',
 '{"type":"Polygon","coordinates":[[[73.6950,18.5882],[73.6960,18.5882],[73.6960,18.5892],[73.6950,18.5892],[73.6950,18.5882]]]}',
 3.27,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
-INSERT INTO land_plots VALUES (
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES (
 'plot-011','farmer-010','SN-HINJ-11','Hinjewadi Phase 3','Pune',
 '{"type":"Polygon","coordinates":[[[73.6938,18.5862],[73.6948,18.5862],[73.6948,18.5872],[73.6938,18.5872],[73.6938,18.5862]]]}',
 5.47,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
@@ -320,25 +320,25 @@ INSERT INTO farmers (id, name, email, phone, address, village, district, state, 
 -- ============================================================================
 -- Additional Land Plots (Extended Demo Data)
 -- ============================================================================
-INSERT INTO land_plots VALUES ('plot-012','farmer-011','SN-HINJ-12','Shikarapur','Pune','{"type":"Polygon","coordinates":[[[73.6948,18.5864],[73.6956,18.5864],[73.6956,18.5872],[73.6948,18.5872],[73.6948,18.5864]]]}',3.45,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-013','farmer-012','SN-HINJ-13','Hinjewadi','Pune','{"type":"Polygon","coordinates":[[[73.6944,18.5860],[73.6952,18.5860],[73.6952,18.5868],[73.6944,18.5868],[73.6944,18.5860]]]}',2.12,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-014','farmer-013','SN-HINJ-14','Jambhe','Pune','{"type":"Polygon","coordinates":[[[73.6934,18.5870],[73.6942,18.5870],[73.6942,18.5878],[73.6934,18.5878],[73.6934,18.5870]]]}',3.78,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-015','farmer-014','SN-HINJ-15','Marunji','Pune','{"type":"Polygon","coordinates":[[[73.6924,18.5865],[73.6932,18.5865],[73.6932,18.5873],[73.6924,18.5873],[73.6924,18.5865]]]}',2.56,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-016','farmer-015','SN-HINJ-16','Maan','Pune','{"type":"Polygon","coordinates":[[[73.6936,18.5876],[73.6944,18.5876],[73.6944,18.5884],[73.6936,18.5884],[73.6936,18.5876]]]}',1.89,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-017','farmer-016','SN-HINJ-17','Hinjewadi Phase 3','Pune','{"type":"Polygon","coordinates":[[[73.6954,18.5862],[73.6962,18.5862],[73.6962,18.5870],[73.6954,18.5870],[73.6954,18.5862]]]}',4.23,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-018','farmer-017','SN-HINJ-18','Jambhe','Pune','{"type":"Polygon","coordinates":[[[73.6964,18.5874],[73.6972,18.5874],[73.6972,18.5882],[73.6964,18.5882],[73.6964,18.5874]]]}',2.67,'Grapes',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-019','farmer-018','SN-HINJ-19','Shikarapur','Pune','{"type":"Polygon","coordinates":[[[73.6926,18.5858],[73.6934,18.5858],[73.6934,18.5866],[73.6926,18.5866],[73.6926,18.5858]]]}',3.12,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-020','farmer-019','SN-HINJ-20','Hinjewadi','Pune','{"type":"Polygon","coordinates":[[[73.6940,18.5850],[73.6948,18.5850],[73.6948,18.5858],[73.6940,18.5858],[73.6940,18.5850]]]}',2.34,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-021','farmer-020','SN-HINJ-21','Maan','Pune','{"type":"Polygon","coordinates":[[[73.6958,18.5880],[73.6966,18.5880],[73.6966,18.5888],[73.6958,18.5888],[73.6958,18.5880]]]}',1.78,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-022','farmer-021','SN-HINJ-22','Jambhe','Pune','{"type":"Polygon","coordinates":[[[73.6972,18.5868],[73.6980,18.5868],[73.6980,18.5876],[73.6972,18.5876],[73.6972,18.5868]]]}',2.45,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-023','farmer-022','SN-HINJ-23','Marunji','Pune','{"type":"Polygon","coordinates":[[[73.6918,18.5862],[73.6926,18.5862],[73.6926,18.5870],[73.6918,18.5870],[73.6918,18.5862]]]}',3.90,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-024','farmer-012','SN-HINJ-24','Hinjewadi','Pune','{"type":"Polygon","coordinates":[[[73.6952,18.5856],[73.6960,18.5856],[73.6960,18.5864],[73.6952,18.5864],[73.6952,18.5856]]]}',2.78,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-025','farmer-014','SN-HINJ-25','Marunji','Pune','{"type":"Polygon","coordinates":[[[73.6930,18.5880],[73.6938,18.5880],[73.6938,18.5888],[73.6930,18.5888],[73.6930,18.5880]]]}',1.56,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-026','farmer-016','SN-HINJ-26','Hinjewadi Phase 3','Pune','{"type":"Polygon","coordinates":[[[73.6962,18.5878],[73.6970,18.5878],[73.6970,18.5886],[73.6962,18.5886],[73.6962,18.5878]]]}',4.89,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-027','farmer-018','SN-HINJ-27','Shikarapur','Pune','{"type":"Polygon","coordinates":[[[73.6938,18.5846],[73.6946,18.5846],[73.6946,18.5854],[73.6938,18.5854],[73.6938,18.5846]]]}',3.34,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-028','farmer-020','SN-HINJ-28','Maan','Pune','{"type":"Polygon","coordinates":[[[73.6966,18.5884],[73.6974,18.5884],[73.6974,18.5892],[73.6966,18.5892],[73.6966,18.5884]]]}',2.23,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-029','farmer-022','SN-HINJ-29','Marunji','Pune','{"type":"Polygon","coordinates":[[[73.6912,18.5868],[73.6920,18.5868],[73.6920,18.5876],[73.6912,18.5876],[73.6912,18.5868]]]}',3.67,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
-INSERT INTO land_plots VALUES ('plot-030','farmer-021','SN-HINJ-30','Jambhe','Pune','{"type":"Polygon","coordinates":[[[73.6980,18.5862],[73.6988,18.5862],[73.6988,18.5870],[73.6980,18.5870],[73.6980,18.5862]]]}',2.12,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-012','farmer-011','SN-HINJ-12','Shikarapur','Pune','{"type":"Polygon","coordinates":[[[73.6948,18.5864],[73.6956,18.5864],[73.6956,18.5872],[73.6948,18.5872],[73.6948,18.5864]]]}',3.45,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-013','farmer-012','SN-HINJ-13','Hinjewadi','Pune','{"type":"Polygon","coordinates":[[[73.6944,18.5860],[73.6952,18.5860],[73.6952,18.5868],[73.6944,18.5868],[73.6944,18.5860]]]}',2.12,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-014','farmer-013','SN-HINJ-14','Jambhe','Pune','{"type":"Polygon","coordinates":[[[73.6934,18.5870],[73.6942,18.5870],[73.6942,18.5878],[73.6934,18.5878],[73.6934,18.5870]]]}',3.78,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-015','farmer-014','SN-HINJ-15','Marunji','Pune','{"type":"Polygon","coordinates":[[[73.6924,18.5865],[73.6932,18.5865],[73.6932,18.5873],[73.6924,18.5873],[73.6924,18.5865]]]}',2.56,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-016','farmer-015','SN-HINJ-16','Maan','Pune','{"type":"Polygon","coordinates":[[[73.6936,18.5876],[73.6944,18.5876],[73.6944,18.5884],[73.6936,18.5884],[73.6936,18.5876]]]}',1.89,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-017','farmer-016','SN-HINJ-17','Hinjewadi Phase 3','Pune','{"type":"Polygon","coordinates":[[[73.6954,18.5862],[73.6962,18.5862],[73.6962,18.5870],[73.6954,18.5870],[73.6954,18.5862]]]}',4.23,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-018','farmer-017','SN-HINJ-18','Jambhe','Pune','{"type":"Polygon","coordinates":[[[73.6964,18.5874],[73.6972,18.5874],[73.6972,18.5882],[73.6964,18.5882],[73.6964,18.5874]]]}',2.67,'Grapes',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-019','farmer-018','SN-HINJ-19','Shikarapur','Pune','{"type":"Polygon","coordinates":[[[73.6926,18.5858],[73.6934,18.5858],[73.6934,18.5866],[73.6926,18.5866],[73.6926,18.5858]]]}',3.12,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-020','farmer-019','SN-HINJ-20','Hinjewadi','Pune','{"type":"Polygon","coordinates":[[[73.6940,18.5850],[73.6948,18.5850],[73.6948,18.5858],[73.6940,18.5858],[73.6940,18.5850]]]}',2.34,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-021','farmer-020','SN-HINJ-21','Maan','Pune','{"type":"Polygon","coordinates":[[[73.6958,18.5880],[73.6966,18.5880],[73.6966,18.5888],[73.6958,18.5888],[73.6958,18.5880]]]}',1.78,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-022','farmer-021','SN-HINJ-22','Jambhe','Pune','{"type":"Polygon","coordinates":[[[73.6972,18.5868],[73.6980,18.5868],[73.6980,18.5876],[73.6972,18.5876],[73.6972,18.5868]]]}',2.45,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-023','farmer-022','SN-HINJ-23','Marunji','Pune','{"type":"Polygon","coordinates":[[[73.6918,18.5862],[73.6926,18.5862],[73.6926,18.5870],[73.6918,18.5870],[73.6918,18.5862]]]}',3.90,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-024','farmer-012','SN-HINJ-24','Hinjewadi','Pune','{"type":"Polygon","coordinates":[[[73.6952,18.5856],[73.6960,18.5856],[73.6960,18.5864],[73.6952,18.5864],[73.6952,18.5856]]]}',2.78,'Sugarcane',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-025','farmer-014','SN-HINJ-25','Marunji','Pune','{"type":"Polygon","coordinates":[[[73.6930,18.5880],[73.6938,18.5880],[73.6938,18.5888],[73.6930,18.5888],[73.6930,18.5880]]]}',1.56,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-026','farmer-016','SN-HINJ-26','Hinjewadi Phase 3','Pune','{"type":"Polygon","coordinates":[[[73.6962,18.5878],[73.6970,18.5878],[73.6970,18.5886],[73.6962,18.5886],[73.6962,18.5878]]]}',4.89,'Onion',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-027','farmer-018','SN-HINJ-27','Shikarapur','Pune','{"type":"Polygon","coordinates":[[[73.6938,18.5846],[73.6946,18.5846],[73.6946,18.5854],[73.6938,18.5854],[73.6938,18.5846]]]}',3.34,'Rice',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-028','farmer-020','SN-HINJ-28','Maan','Pune','{"type":"Polygon","coordinates":[[[73.6966,18.5884],[73.6974,18.5884],[73.6974,18.5892],[73.6966,18.5892],[73.6966,18.5884]]]}',2.23,'Cotton',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-029','farmer-022','SN-HINJ-29','Marunji','Pune','{"type":"Polygon","coordinates":[[[73.6912,18.5868],[73.6920,18.5868],[73.6920,18.5876],[73.6912,18.5876],[73.6912,18.5868]]]}',3.67,'Vegetables',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+INSERT INTO land_plots (id, farmer_id, survey_number, village, district, geometry, acreage_ha, crop_type, created_at, updated_at) VALUES ('plot-030','farmer-021','SN-HINJ-30','Jambhe','Pune','{"type":"Polygon","coordinates":[[[73.6980,18.5862],[73.6988,18.5862],[73.6988,18.5870],[73.6980,18.5870],[73.6980,18.5862]]]}',2.12,'Wheat',CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
 
 -- ============================================================================
 -- Extended Policies (25 more total, mix of statuses)

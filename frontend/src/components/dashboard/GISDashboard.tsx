@@ -143,7 +143,7 @@ export function GISDashboard() {
   gisService
     .getFields()
     .then((response) => {
-      const fieldData = response.data.fields;
+      const fieldData = response.data.fields || [];
 
       console.log('Fields loaded:', fieldData.length);
 
