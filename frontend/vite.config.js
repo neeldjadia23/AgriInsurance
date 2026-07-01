@@ -4,5 +4,20 @@ export default defineConfig({
     plugins: [react()],
     server: {
         port: 3000,
+        proxy: {
+            '/api/auth': {
+                target: 'http://localhost:8001',
+                changeOrigin: true,
+            },
+            '/api/customer': {
+                target: 'http://localhost:8004',
+                changeOrigin: true,
+            },
+            '/api/gis': {
+                target: 'http://localhost:8083',
+                changeOrigin: true,
+                rewrite: function (path) { return path.replace(/^\/api\/gis/, '/api'); },
+            },
+        },
     },
 });

@@ -151,5 +151,10 @@ export function UnderwriterLoginPage() {
                   </Stack>
                 </Stack>
               </Box>
+            )}
+          </Stack>
+        </Paper>
+      </Container>
+    </Box>
   );
 }
