@@ -14,7 +14,7 @@ A comprehensive platform for managing agricultural insurance policies with GIS v
 
 ```powershell
 # From project root
-cd e:\AgriSompo
+# Make sure you are in the project root: cd E:\Tech Mahindra\AgriSompu
 
 # Initialize database and start all services in ONE command
 powershell -ExecutionPolicy Bypass -File start-services.ps1 -InitDb
@@ -230,7 +230,7 @@ See [SETUP.md](SETUP.md) for more solutions.
 ## 🎯 Next Steps
 
 1. ✅ Read [QUICK-REFERENCE.md](QUICK-REFERENCE.md) for command overview
-2. ✅ Run quick start: `powershell -ExecutionPolicy Bypass -File start-services.ps1 -InitDb`
+2. ? Run: `init-db.ps1` then `start-services.ps1`
 3. ✅ Access http://localhost:3000
 4. ✅ Login with admin@test.com / admin123
 5. ✅ Explore GIS dashboard and analytics

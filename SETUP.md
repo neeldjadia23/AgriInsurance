@@ -105,13 +105,13 @@ sqlite3 --version
 
 ```powershell
 # 1. Open PowerShell in project root
-cd e:\AgriSompo
+cd E:\Tech Mahindra\AgriSompu
 
 # 2. Initialize database and start all services
 powershell -ExecutionPolicy Bypass -File start-services.ps1 -InitDb
 
-# 3. Frontend will be at http://localhost:3000
-# 4. Login with:
+# 4. Frontend will be at http://localhost:3000
+# 5. Login with:
 #    Email: admin@test.com
 #    Password: admin123
 ```

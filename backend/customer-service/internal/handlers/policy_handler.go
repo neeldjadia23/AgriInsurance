@@ -120,3 +120,94 @@ func (h *PolicyHandler) CreateCancellationRequest(c *gin.Context) {
 		"message": "cancellation request submitted",
 	})
 }
+
+// ====== Underwriter Endpoints ======
+
+// GET /api/underwriter/policies — list all policies
+func (h *PolicyHandler) GetAllPolicies(c *gin.Context) {
+	policies, err := h.service.GetAllPolicies()
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+	c.JSON(http.StatusOK, policies)
+}
+
+// POST /api/underwriter/policies — create a new policy
+func (h *PolicyHandler) CreatePolicy(c *gin.Context) {
+	var req models.CreatePolicyRequest
+
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+
+	id, err := h.service.CreatePolicy(req)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+
+	c.JSON(http.StatusCreated, gin.H{
+		"message":   "policy created successfully",
+		"policy_id": id,
+	})
+}
+
+// PUT /api/underwriter/policies/:id — update an existing policy
+func (h *PolicyHandler) UpdatePolicy(c *gin.Context) {
+	id := c.Param("id")
+
+	var req models.UpdatePolicyRequest
+
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+
+	err := h.service.UpdatePolicy(id, req)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "policy updated successfully",
+	})
+}
+
+// GET /api/underwriter/farmers — list all farmers for dropdown
+func (h *PolicyHandler) GetAllFarmers(c *gin.Context) {
+	farmers, err := h.service.GetAllFarmers()
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+	c.JSON(http.StatusOK, farmers)
+}
+
+// GET /api/underwriter/farmers/:id/plots — list farmer plots for dropdown
+func (h *PolicyHandler) GetPlotsByFarmer(c *gin.Context) {
+	farmerID := c.Param("id")
+	plots, err := h.service.GetPlotsByFarmer(farmerID)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
+	c.JSON(http.StatusOK, plots)
+}
+

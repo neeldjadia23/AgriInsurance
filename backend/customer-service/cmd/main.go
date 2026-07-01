@@ -154,5 +154,19 @@ customer.PUT(
 )
 	}
 
+	// ====== Underwriter Routes ======
+	underwriter := router.Group("/api/underwriter")
+	{
+		underwriter.GET("/policies", policyHandler.GetAllPolicies)
+		underwriter.POST("/policies", policyHandler.CreatePolicy)
+		underwriter.PUT("/policies/:id", policyHandler.UpdatePolicy)
+		underwriter.GET("/policies/:id", policyHandler.GetPolicy)
+		underwriter.GET("/claims", claimHandler.GetAllClaims)
+		underwriter.PUT("/claims/:id/status", claimHandler.UpdateClaimStatus)
+		underwriter.GET("/farmers", policyHandler.GetAllFarmers)
+		underwriter.GET("/farmers/:id/plots", policyHandler.GetPlotsByFarmer)
+		underwriter.GET("/dashboard", dashboardHandler.GetDashboard)
+	}
+
 	router.Run(":8004")
 }

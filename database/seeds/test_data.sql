@@ -11,6 +11,14 @@
 INSERT INTO users (id, email, password_hash, role, created_at, updated_at) VALUES
 ('550e8400-e29b-41d4-a716-446655440000', 'admin@test.com', '$2a$12$gg3VzMOyLxuYIzPvX9iZd.E5E1e3gkRHrRcqV7FTZMvr.9NVsqMne', 'admin', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
+-- Password for underwriter@test.com: "underwriter123" (bcrypt cost 12)
+INSERT INTO users (id, email, password_hash, role, created_at, updated_at) VALUES
+('660e8400-e29b-41d4-a716-446655440001', 'underwriter@test.com', '$2a$12$gg3VzMOyLxuYIzPvX9iZd.E5E1e3gkRHrRcqV7FTZMvr.9NVsqMne', 'underwriter', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+-- Password for customer@test.com
+INSERT INTO users (id, email, password_hash, role, created_at, updated_at) VALUES
+('770e8400-e29b-41d4-a716-446655440002', 'customer@test.com', '$2a$12$gg3VzMOyLxuYIzPvX9iZd.E5E1e3gkRHrRcqV7FTZMvr.9NVsqMne', 'customer', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
 -- ============================================================================
 -- 2. Farmers Table
 -- ============================================================================

@@ -21,6 +21,21 @@ export function clearTokens() {
   localStorage.removeItem(REFRESH_TOKEN_KEY);
 }
 
+export function getUserRole(): string | null {
+  const token = getAccessToken();
+  if (!token) return null;
+  try {
+    const [, payload] = token.split('.');
+    if (!payload) return null;
+    const decoded = JSON.parse(window.atob(payload.replace(/-/g, '+').replace(/_/g, '/'))) as {
+      role?: string;
+    };
+    return decoded.role ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export function getAuthState(): AuthState {
   const accessToken = getAccessToken();
   const refreshToken = getRefreshToken();
@@ -29,6 +44,7 @@ export function getAuthState(): AuthState {
     accessToken,
     refreshToken,
     isAuthenticated: Boolean(accessToken && !isTokenExpired(accessToken)),
+    role: getUserRole(),
   };
 }
 
@@ -52,3 +68,4 @@ export function isTokenExpired(token: string) {
     return true;
   }
 }
+

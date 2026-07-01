@@ -259,3 +259,83 @@ func (s *ClaimService) GetClaimDocuments(
 
 	return docs, nil
 }
+
+// GetAllClaims returns all claims with policy and farmer details (for underwriter)
+func (s *ClaimService) GetAllClaims() ([]models.FullClaim, error) {
+
+	rows, err := s.db.Query(`
+	SELECT
+		c.id,
+		c.policy_id,
+		p.policy_number,
+		p.farmer_id,
+		f.name,
+		p.crop_type,
+		c.loss_type,
+		c.description,
+		c.estimated_loss,
+		c.status,
+		c.created_at,
+		c.updated_at
+	FROM claims c
+	JOIN policies p ON c.policy_id = p.id
+	LEFT JOIN farmers f ON p.farmer_id = f.id
+	ORDER BY c.created_at DESC
+	`)
+
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var claims []models.FullClaim
+
+	for rows.Next() {
+		var claim models.FullClaim
+		err := rows.Scan(
+			&claim.ID,
+			&claim.PolicyID,
+			&claim.PolicyNumber,
+			&claim.FarmerID,
+			&claim.FarmerName,
+			&claim.CropType,
+			&claim.LossType,
+			&claim.Description,
+			&claim.EstimatedLoss,
+			&claim.Status,
+			&claim.CreatedAt,
+			&claim.UpdatedAt,
+		)
+		if err != nil {
+			return nil, err
+		}
+		claims = append(claims, claim)
+	}
+
+	return claims, nil
+}
+
+// UpdateClaimStatus updates the status of a claim (for underwriter)
+func (s *ClaimService) UpdateClaimStatus(id string, status string) error {
+
+	result, err := s.db.Exec(`
+		UPDATE claims
+		SET status = ?
+		WHERE id = ?
+	`, status, id)
+
+	if err != nil {
+		return err
+	}
+
+	rowsAffected, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+
+	if rowsAffected == 0 {
+		return sql.ErrNoRows
+	}
+
+	return nil
+}

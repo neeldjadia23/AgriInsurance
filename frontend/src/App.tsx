@@ -1,5 +1,6 @@
 import { Navigate, Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import { AuthProvider } from './hooks/useAuth';
+import LandingPage from './pages/LandingPage';
 import { LoginPage } from './components/auth/LoginPage';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
 import { Layout } from './components/common/Layout';
@@ -15,102 +16,96 @@ import ProfilePage from "./pages/customer/ProfilePage";
 import CustomerLayout from "./components/customer/CustomerLayout";
 import ReportsPage from "./pages/customer/ReportsPage";
 import PolicyDetailsPage from "./pages/customer/PolicyDetailsPage";
+
+// Underwriter imports
+import UnderwriterLayout from "./components/underwriter/UnderwriterLayout";
+import UnderwriterDashboard from "./pages/underwriter/UnderwriterDashboard";
+import PolicyManagementPage from "./pages/underwriter/PolicyManagementPage";
+import CreatePolicyPage from "./pages/underwriter/CreatePolicyPage";
+import EditPolicyPage from "./pages/underwriter/EditPolicyPage";
+import ClaimReviewPage from "./pages/underwriter/ClaimReviewPage";
+
 function App() {
   return (
     <AuthProvider>
       <Router>
         <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login/:role" element={<LoginPage />} />
           <Route path="/login" element={<LoginPage />} />
+          
+          {/* Admin / General Portal (old dashboard) */}
           <Route
-            path="/"
             element={
               <ProtectedRoute>
                 <Layout />
               </ProtectedRoute>
             }
           >
-            <Route index element={<Navigate to="/dashboard" replace />} />
             <Route path="dashboard" element={<HomePage />} />
             <Route path="dashboard/gis" element={<GISDashboard />} />
-            {/* <Route
-              path="customer"
-              element={<CustomerLayout />}
-            ></Route>
-            <Route
-              path="customer/dashboard"
-              element={<CustomerDashboard />}
-            />
-            <Route path="customer/policies" element={<PoliciesPage />} />
-            <Route
-              path="customer/claims"
-              element={<ClaimsPage />}
-            />
-            <Route
-              path="customer/profile"
-              element={<ProfilePage />}
-            />
-            <Route
-              path="customer/claims/:id"
-              element={<ClaimDetailsPage />}
-            />
-            <Route
-              path="customer/claims/new"
-              element={<CreateClaimPage />}
-            />
-            <Route
-              path="customer/notifications"
-              element={<NotificationPage />}
-            /> */}
+
+            {/* Customer Portal */}
             <Route
               path="customer"
               element={<CustomerLayout />}
             >
-
               <Route
                 path="dashboard"
                 element={<CustomerDashboard />}
               />
-
               <Route
                 path="policies"
                 element={<PoliciesPage />}
               />
-
               <Route
                 path="claims"
                 element={<ClaimsPage />}
               />
-
               <Route
                 path="claims/new"
                 element={<CreateClaimPage />}
               />
-
               <Route
                 path="claims/:id"
                 element={<ClaimDetailsPage />}
               />
-
               <Route
-        path="reports"
-        element={<ReportsPage />}
-    />
-<Route
-    path="policies/:id"
-    element={<PolicyDetailsPage />}
-/>
+                path="reports"
+                element={<ReportsPage />}
+              />
+              <Route
+                path="policies/:id"
+                element={<PolicyDetailsPage />}
+              />
               <Route
                 path="notifications"
                 element={<NotificationPage />}
               />
-
               <Route
                 path="profile"
                 element={<ProfilePage />}
               />
-
             </Route>
           </Route>
+
+          {/* Underwriter Portal */}
+          <Route
+            path="/underwriter"
+            element={
+              <ProtectedRoute>
+                <UnderwriterLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<Navigate to="/underwriter/dashboard" replace />} />
+            <Route path="dashboard" element={<UnderwriterDashboard />} />
+            <Route path="policies" element={<PolicyManagementPage />} />
+            <Route path="policies/create" element={<CreatePolicyPage />} />
+            <Route path="policies/edit/:id" element={<EditPolicyPage />} />
+            <Route path="claims" element={<ClaimReviewPage />} />
+          </Route>
+
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
       </Router>
@@ -119,3 +114,4 @@ function App() {
 }
 
 export default App;
+

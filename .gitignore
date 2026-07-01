@@ -80,8 +80,3 @@ secrets/
 # Ignore compiled frontend assets
 frontend/dist/
 
-poc1
-
-echo "*.db-wal" >> .gitignore
-echo "*.db-shm" >> .gitignore
-echo "*.db" >> .gitignore

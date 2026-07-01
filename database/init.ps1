@@ -101,7 +101,8 @@ $migrations = @(
     "006_create_policies.sql",
     "007_create_reports.sql",
     "008_add_coordinates_to_land_plots.sql",
-    "009_populate_coordinates.sql"
+    "009_populate_coordinates.sql",
+    "010_customer_module_schema.sql"
 )
 
 $migrationDir = "database\migrations"
@@ -135,21 +136,29 @@ foreach ($migration in $migrations) {
 
 Write-Color "[OK] All migrations applied successfully" "Green"
 
-# Load seed data - Pune extended data
-$seedPath = Join-Path $migrationDir "..\seeds\pune_extended_data.sql"
-if (Test-Path $seedPath) {
-    Write-InfoMsg "Loading Pune extended seed data..."
-    try {
-        & sqlite3 $DBPath ".read $seedPath" 2>&1 | ForEach-Object {
-            if ($Verbose) {
-                Write-Host "  $_"
+# Load seed data
+$seedFiles = @(
+    "test_data.sql",
+    "customer_module_seed.sql"
+)
+foreach ($seedFile in $seedFiles) {
+    $seedPath = Join-Path $migrationDir "..\seeds\$seedFile"
+    if (Test-Path $seedPath) {
+        Write-InfoMsg "Loading seed data: $seedFile"
+        try {
+            & sqlite3 $DBPath ".read $seedPath" 2>&1 | ForEach-Object {
+                if ($Verbose) {
+                    Write-Host "  $_"
+                }
             }
+            Write-Color "  [OK] $seedFile loaded" "Green"
         }
-        Write-Color "[OK] Seed data loaded successfully" "Green"
-    }
-    catch {
-        Write-ErrorMsg "Failed to load seed data: $_"
-        exit 1
+        catch {
+            Write-ErrorMsg "Failed to load $seedFile : $_"
+            exit 1
+        }
+    } else {
+        Write-InfoMsg "Seed file not found, skipping: $seedFile"
     }
 }
 
@@ -184,9 +193,10 @@ catch {
 Write-Color "`n============================================================================" "Cyan"
 Write-Color "Database initialization complete!" "Green"
 Write-Color "============================================================================" "Cyan"
-Write-Color "`nTest Administrator Credentials:" "Yellow"
-Write-Color "  Email: admin@test.com" "White"
-Write-Color "  Password: admin123" "White"
+Write-Color "`nTest Credentials:" "Yellow"
+Write-Color "  Admin: admin@test.com / admin123" "White"
+Write-Color "  Underwriter: underwriter@test.com / underwriter123" "White"
+Write-Color "  Customer: customer@test.com / admin123" "White"
 Write-Color "`nDatabase Location: $DBPath" "Yellow"
 
 # Display summary

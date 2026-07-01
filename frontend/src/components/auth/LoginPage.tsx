@@ -1,5 +1,5 @@
 import { FormEvent, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   Alert,
   Box,
@@ -22,11 +22,19 @@ import { useAuth } from '../../hooks/useAuth';
 type Step = 'credentials' | 'otp';
 
 export function LoginPage() {
+  const { role } = useParams<{ role?: string }>();
   const navigate = useNavigate();
   const { completeLogin } = useAuth();
   const [step, setStep] = useState<Step>('credentials');
-  const [email, setEmail] = useState('admin@test.com');
-  const [password, setPassword] = useState('admin123');
+  
+  const defaultEmail = role === 'customer' ? 'customer@test.com' : 
+                       role === 'underwriter' ? 'underwriter@test.com' : 
+                       'admin@test.com';
+                       
+  const defaultPassword = 'admin123'; // All test users share the admin123 password hash
+
+  const [email, setEmail] = useState(defaultEmail);
+  const [password, setPassword] = useState(defaultPassword);
   const [otp, setOtp] = useState('');
   const [fieldError, setFieldError] = useState<string | null>(null);
 
@@ -42,7 +50,21 @@ export function LoginPage() {
     mutationFn: () => authService.verifyOTP(email, otp),
     onSuccess: (tokens) => {
       completeLogin(tokens);
-      navigate('/dashboard', { replace: true });
+      // Decode role from the JWT to determine the right portal
+      try {
+        const [, payload] = tokens.access_token.split('.');
+        const decoded = JSON.parse(window.atob(payload.replace(/-/g, '+').replace(/_/g, '/')));
+        const role = decoded.role || 'admin';
+        if (role === 'underwriter') {
+          navigate('/underwriter/dashboard', { replace: true });
+        } else if (role === 'customer') {
+          navigate('/customer/dashboard', { replace: true });
+        } else {
+          navigate('/dashboard', { replace: true });
+        }
+      } catch {
+        navigate('/dashboard', { replace: true });
+      }
     },
   });
 
@@ -85,7 +107,7 @@ export function LoginPage() {
           <Stack spacing={3}>
             <Box>
               <Typography variant="h4" component="h1">
-                AgriSompo
+                AgriSompo {role ? role.charAt(0).toUpperCase() + role.slice(1) + ' Portal' : ''}
               </Typography>
               <Typography color="text.secondary" sx={{ mt: 1 }}>
                 Agricultural insurance GIS reporting

@@ -4,7 +4,7 @@ REM This script starts all AgriSompo services in individual terminal windows
 
 setlocal enabledelayedexpansion
 
-set PROJECT_ROOT=E:\AgriSompo
+set PROJECT_ROOT=E:\Tech Mahindra\AgriSompu
 
 cls
 echo ========================================
@@ -28,8 +28,8 @@ start "GIS Service - 8083" cmd /k "cd /d "%PROJECT_ROOT%\backend\gis-report-serv
 timeout /t 2 /nobreak
 
 REM Start Frontend
-echo Starting Frontend (Port 3001)...
-start "Frontend - 3001" cmd /k "cd /d "%PROJECT_ROOT%\frontend" && npm run dev"
+echo Starting Frontend (Port 3000)...
+start "Frontend - 3000" cmd /k "cd /d "%PROJECT_ROOT%\frontend" && npm run dev"
 
 echo.
 echo ========================================
@@ -40,7 +40,7 @@ echo Service URLs:
 echo   Auth Service:      http://localhost:8001/health
 echo   Analytics Service: http://localhost:8082/health
 echo   GIS Service:       http://localhost:8083/health
-echo   Frontend:          http://localhost:3001
+echo   Frontend:          http://localhost:3000
 echo.
 echo Default Login: admin@test.com / admin123
 echo.

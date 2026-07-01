@@ -4,7 +4,6 @@
 # Quickly initializes the database without starting services
 # Usage: powershell -ExecutionPolicy Bypass -File init-db.ps1
 # Options: -Clean   : Remove existing database before initializing
-#          -Verbose : Show detailed output
 
 param(
     [switch]$Clean = $false,
@@ -16,32 +15,35 @@ Write-Host "Initializing Database..." -ForegroundColor Cyan
 Write-Host "============================================================================" -ForegroundColor Cyan
 
 # Run the main init script
-$initScriptPath = Join-Path $PSScriptRoot "database" "init.ps1"
+$initScriptPath = Join-Path (Join-Path $PSScriptRoot "database") "init.ps1"
 
-$args = @("-ExecutionPolicy", "Bypass", "-File", $initScriptPath)
+$initArgs = @("-ExecutionPolicy", "Bypass", "-File", $initScriptPath)
 
 if ($Clean) {
     Write-Host "Using -Clean flag to remove existing database" -ForegroundColor Yellow
-    $args += "-Clean"
+    $initArgs += "-Clean"
 }
 
 if ($Verbose) {
-    $args += "-Verbose"
+    $initArgs += "-Verbose"
 }
 
 # Execute
-& powershell @args
+& powershell @initArgs
 
 if ($LASTEXITCODE -eq 0) {
-    Write-Host "`n============================================================================" -ForegroundColor Cyan
-    Write-Host "✓ Database initialized successfully!" -ForegroundColor Green
+    Write-Host ""
     Write-Host "============================================================================" -ForegroundColor Cyan
-    Write-Host "`nYou can now start the services with:" -ForegroundColor Cyan
+    Write-Host "Database initialized successfully!" -ForegroundColor Green
+    Write-Host "============================================================================" -ForegroundColor Cyan
+    Write-Host ""
+    Write-Host "You can now start the services with:" -ForegroundColor Cyan
     Write-Host "  powershell -ExecutionPolicy Bypass -File start-services.ps1" -ForegroundColor Yellow
 }
 else {
-    Write-Host "`n============================================================================" -ForegroundColor Cyan
-    Write-Host "✗ Database initialization failed!" -ForegroundColor Red
+    Write-Host ""
+    Write-Host "============================================================================" -ForegroundColor Cyan
+    Write-Host "Database initialization failed!" -ForegroundColor Red
     Write-Host "============================================================================" -ForegroundColor Cyan
     exit 1
 }

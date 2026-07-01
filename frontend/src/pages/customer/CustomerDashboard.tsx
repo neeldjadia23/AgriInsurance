@@ -13,7 +13,7 @@ import {
   Box,
   ListItemText,
 } from "@mui/material";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import { getPolicies } from "../../services/policyApi";
@@ -29,7 +29,11 @@ import DescriptionIcon from "@mui/icons-material/Description";
 import AssignmentIcon from "@mui/icons-material/Assignment";
 import AssessmentIcon from "@mui/icons-material/Assessment";
 import NotificationsIcon from "@mui/icons-material/Notifications";
+import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
+import UpdateIcon from "@mui/icons-material/Update";
+
 export default function CustomerDashboard() {
+  const navigate = useNavigate();
 
   const farmerId = "farmer-001";
 
@@ -73,12 +77,43 @@ export default function CustomerDashboard() {
 
     <>
 
-      <Typography
-        variant="h4"
-        gutterBottom
-      >
-        Here's your insurance overview.
-      </Typography>
+      <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
+        <Typography
+          variant="h4"
+          sx={{ fontWeight: 'bold' }}
+        >
+          Here's your insurance overview.
+        </Typography>
+
+        <Stack direction="row" spacing={2}>
+          <Button
+            variant="contained"
+            color="primary"
+            startIcon={<AddCircleOutlineIcon />}
+            onClick={() => navigate("/customer/claims/new")}
+            sx={{
+              borderRadius: "8px",
+              textTransform: "none",
+              fontWeight: 600,
+            }}
+          >
+            Raise a Claim
+          </Button>
+          <Button
+            variant="outlined"
+            color="primary"
+            startIcon={<UpdateIcon />}
+            onClick={() => navigate("/customer/policies")}
+            sx={{
+              borderRadius: "8px",
+              textTransform: "none",
+              fontWeight: 600,
+            }}
+          >
+            Request Policy Change
+          </Button>
+        </Stack>
+      </Box>
 
       <Grid
         container

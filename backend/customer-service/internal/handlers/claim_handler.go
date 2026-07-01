@@ -180,3 +180,56 @@ func (h *ClaimHandler) GetClaimDocuments(
 
 	c.JSON(http.StatusOK, docs)
 }
+
+// ====== Underwriter Endpoints ======
+
+// GET /api/underwriter/claims — list all claims
+func (h *ClaimHandler) GetAllClaims(
+	c *gin.Context,
+) {
+	claims, err := h.service.GetAllClaims()
+	if err != nil {
+		c.JSON(
+			http.StatusInternalServerError,
+			gin.H{"error": err.Error()},
+		)
+		return
+	}
+	c.JSON(http.StatusOK, claims)
+}
+
+// PUT /api/underwriter/claims/:id/status — update claim status
+func (h *ClaimHandler) UpdateClaimStatus(
+	c *gin.Context,
+) {
+	claimID := c.Param("id")
+
+	var req models.UpdateClaimStatusRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(
+			http.StatusBadRequest,
+			gin.H{"error": err.Error()},
+		)
+		return
+	}
+
+	err := h.service.UpdateClaimStatus(claimID, req.Status)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			c.JSON(
+				http.StatusNotFound,
+				gin.H{"error": "claim not found"},
+			)
+			return
+		}
+		c.JSON(
+			http.StatusInternalServerError,
+			gin.H{"error": err.Error()},
+		)
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"message": "claim status updated successfully",
+	})
+}
