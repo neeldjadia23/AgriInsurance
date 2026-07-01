@@ -31,6 +31,10 @@ export function getUserRole(): string | null {
       role?: string;
     };
     return decoded.role ?? null;
+  } catch {
+    return null;
+  }
+}
 export function decodeTokenClaims(token: string | null): AuthUser | null {
   if (!token) {
     return null;

@@ -145,7 +145,8 @@ foreach ($seedFile in $seedFiles) {
     if (Test-Path $seedPath) {
         Write-InfoMsg "Loading seed data from $seedPath..."
         try {
-            & sqlite3 $DBPath ".read $seedPath" 2>&1 | ForEach-Object {
+            $formattedPath = $seedPath.Replace('\', '/')
+            & sqlite3 $DBPath ".read '$formattedPath'" 2>&1 | ForEach-Object {
                 if ($Verbose) {
                     Write-Host "  $_"
                 }
