@@ -58,7 +58,6 @@ export function decodeTokenClaims(token: string | null): AuthUser | null {
       email,
       role,
     };
->>>>>>> origin/main
   } catch {
     return null;
   }
