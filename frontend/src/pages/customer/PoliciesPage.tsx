@@ -1,4 +1,6 @@
 import {
+  Alert,
+  CircularProgress,
   Container,
   Typography,
 } from "@mui/material";
@@ -8,31 +10,38 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import PolicyCard from "../../components/customer/PolicyCard";
-
+import { useAuth } from "../../hooks/useAuth";
 import { getPolicies } from "../../services/policyApi";
+import { getFarmerIdFromUser } from "../../utils/tokenManager";
 
 export default function PoliciesPage() {
 
   const navigate = useNavigate();
-
-  const farmerId = "farmer-001";
+  const { user } = useAuth();
+  const farmerId = getFarmerIdFromUser(user);
 
   const [policies, setPolicies] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
 
     async function loadPolicies() {
-
-      const data =
-        await getPolicies(farmerId);
-
-      setPolicies(data);
-
+      try {
+        setLoading(true);
+        setError(null);
+        const data = await getPolicies(farmerId);
+        setPolicies(data);
+      } catch (err) {
+        setError("Unable to load policies right now.");
+      } finally {
+        setLoading(false);
+      }
     }
 
     loadPolicies();
 
-  }, []);
+  }, [farmerId]);
 
   return (
 
@@ -61,38 +70,23 @@ export default function PoliciesPage() {
 
 </Box>
 
-      {/* {policies.map((policy) => (
-
-        <PolicyCard
-
-          key={policy.id}
-
-          policy={policy}y
-
-          onView={() =>
-            navigate(
-              `/customer/policies/${policy.id}`
-            )
-          }
-
-        />
-
-      ))} */}
-      <Stack spacing={2}>
-
-    {policies.map((policy) => (
-
-        <PolicyCard
-            key={policy.id}
-            policy={policy}
-            onView={() =>
-                navigate(`/customer/policies/${policy.id}`)
-            }
-        />
-
-    ))}
-
-</Stack>
+      {loading ? (
+        <Box display="flex" justifyContent="center" py={4}>
+          <CircularProgress />
+        </Box>
+      ) : error ? (
+        <Alert severity="error">{error}</Alert>
+      ) : (
+        <Stack spacing={2}>
+          {policies.map((policy) => (
+            <PolicyCard
+              key={policy.id}
+              policy={policy}
+              onView={() => navigate(`/customer/policies/${policy.id}`)}
+            />
+          ))}
+        </Stack>
+      )}
 
     </Container>
 

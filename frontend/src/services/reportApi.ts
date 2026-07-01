@@ -16,7 +16,7 @@ export const downloadReport = async (
 ) => {
 
   window.open(
-    `http://localhost:8004${filePath}`,
+    `${filePath}`,
     "_blank"
   );
 

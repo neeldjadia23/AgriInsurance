@@ -103,12 +103,12 @@ export const ReportDownload: React.FC<{
       pdf.rect(0, 0, pageWidth, 28, 'F');
       
       pdf.setFontSize(24);
-      pdf.setFont(undefined, 'bold');
+      pdf.setFont('helvetica', 'bold');
       pdf.setTextColor(255, 255, 255);
       pdf.text('AgriSompo', margin, 10);
       
       pdf.setFontSize(10);
-      pdf.setFont(undefined, 'normal');
+      pdf.setFont('helvetica', 'normal');
       pdf.text('Field Report & Analysis', margin, 18);
       
       pdf.setFontSize(7);
@@ -160,21 +160,21 @@ export const ReportDownload: React.FC<{
       }
 
       // ===== REPORT FILTERS =====
-      pdf.setFont(undefined, 'bold');
+      pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(10);
       pdf.setTextColor(44, 62, 80);
       pdf.text('Report Filters', margin, yPosition);
       yPosition += 5;
 
       pdf.setFontSize(8);
-      pdf.setFont(undefined, 'normal');
+      pdf.setFont('helvetica', 'normal');
       pdf.setTextColor(100, 100, 100);
       const filterText = `District: ${filters.district || 'All'}  •  Crop Type: ${filters.cropType || 'All'}  •  Farmer: ${filters.farmerName || 'All'}`;
       pdf.text(filterText, margin, yPosition);
       yPosition += 8;
 
       // ===== SUMMARY STATISTICS =====
-      pdf.setFont(undefined, 'bold');
+      pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(10);
       pdf.setTextColor(44, 62, 80);
       pdf.text('Summary Statistics', margin, yPosition);
@@ -201,11 +201,11 @@ export const ReportDownload: React.FC<{
       pdf.rect(margin, yPosition, boxWidth, boxHeight, 'F');
       pdf.rect(margin, yPosition, boxWidth, boxHeight);
       pdf.setFontSize(14);
-      pdf.setFont(undefined, 'bold');
+      pdf.setFont('helvetica', 'bold');
       pdf.setTextColor(52, 152, 219);
       pdf.text(String(filteredFields.length), margin + boxWidth / 2, yPosition + 9, { align: 'center' });
       pdf.setFontSize(7);
-      pdf.setFont(undefined, 'normal');
+      pdf.setFont('helvetica', 'normal');
       pdf.setTextColor(100, 100, 100);
       pdf.text('Total Fields', margin + boxWidth / 2, yPosition + 15, { align: 'center' });
 
@@ -215,11 +215,11 @@ export const ReportDownload: React.FC<{
       pdf.rect(margin + boxWidth + 3, yPosition, boxWidth, boxHeight, 'F');
       pdf.rect(margin + boxWidth + 3, yPosition, boxWidth, boxHeight);
       pdf.setFontSize(14);
-      pdf.setFont(undefined, 'bold');
+      pdf.setFont('helvetica', 'bold');
       pdf.setTextColor(46, 204, 113);
       pdf.text(totalAcreage.toFixed(1), margin + boxWidth * 1.5 + 3, yPosition + 9, { align: 'center' });
       pdf.setFontSize(7);
-      pdf.setFont(undefined, 'normal');
+      pdf.setFont('helvetica', 'normal');
       pdf.setTextColor(100, 100, 100);
       pdf.text('Total Acres', margin + boxWidth * 1.5 + 3, yPosition + 15, { align: 'center' });
 
@@ -229,25 +229,25 @@ export const ReportDownload: React.FC<{
       pdf.rect(margin + boxWidth * 2 + 6, yPosition, boxWidth, boxHeight, 'F');
       pdf.rect(margin + boxWidth * 2 + 6, yPosition, boxWidth, boxHeight);
       pdf.setFontSize(14);
-      pdf.setFont(undefined, 'bold');
+      pdf.setFont('helvetica', 'bold');
       pdf.setTextColor(230, 126, 34);
       pdf.text(avgAcreage.toFixed(2), margin + boxWidth * 2.5 + 6, yPosition + 9, { align: 'center' });
       pdf.setFontSize(7);
-      pdf.setFont(undefined, 'normal');
+      pdf.setFont('helvetica', 'normal');
       pdf.setTextColor(100, 100, 100);
       pdf.text('Avg Acres', margin + boxWidth * 2.5 + 6, yPosition + 15, { align: 'center' });
 
       yPosition += 23;
 
       // ===== KEY INSIGHTS =====
-      pdf.setFont(undefined, 'bold');
+      pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(10);
       pdf.setTextColor(44, 62, 80);
       pdf.text('Key Insights', margin, yPosition);
       yPosition += 5;
 
       pdf.setFontSize(7);
-      pdf.setFont(undefined, 'normal');
+      pdf.setFont('helvetica', 'normal');
       pdf.setTextColor(80, 80, 80);
       const topCrop = Object.keys(cropDistribution).sort((a, b) => cropDistribution[b] - cropDistribution[a])[0] || 'N/A';
       const topDistrict = Object.keys(districtDistribution).sort((a, b) => districtDistribution[b] - districtDistribution[a])[0] || 'N/A';
@@ -273,7 +273,7 @@ export const ReportDownload: React.FC<{
       }
 
       // ===== FIELD DETAILS TABLE =====
-      pdf.setFont(undefined, 'bold');
+      pdf.setFont('helvetica', 'bold');
       pdf.setFontSize(10);
       pdf.setTextColor(44, 62, 80);
       pdf.text('Field Details', margin, yPosition);
@@ -292,7 +292,7 @@ export const ReportDownload: React.FC<{
       
       pdf.setTextColor(255, 255, 255);
       pdf.setFontSize(7);
-      pdf.setFont(undefined, 'bold');
+      pdf.setFont('helvetica', 'bold');
       headers.forEach((header) => {
         const idx = headers.indexOf(header);
         pdf.text(header, colX[idx], yPosition, { maxWidth: 8 });
@@ -302,7 +302,7 @@ export const ReportDownload: React.FC<{
 
       // Data rows
       pdf.setTextColor(50, 50, 50);
-      pdf.setFont(undefined, 'normal');
+      pdf.setFont('helvetica', 'normal');
       pdf.setFontSize(6.5);
 
       filteredFields.forEach((field, index) => {
@@ -319,14 +319,14 @@ export const ReportDownload: React.FC<{
           pdf.rect(margin, yPosition - 3, contentWidth, 6);
           pdf.setTextColor(255, 255, 255);
           pdf.setFontSize(7);
-          pdf.setFont(undefined, 'bold');
+          pdf.setFont('helvetica', 'bold');
           headers.forEach((header) => {
             const idx = headers.indexOf(header);
             pdf.text(header, colX[idx], yPosition, { maxWidth: 8 });
           });
           yPosition += 6;
           pdf.setTextColor(50, 50, 50);
-          pdf.setFont(undefined, 'normal');
+          pdf.setFont('helvetica', 'normal');
           pdf.setFontSize(6.5);
         }
 

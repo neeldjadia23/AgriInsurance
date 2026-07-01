@@ -1,7 +1,6 @@
 -- customer_module_seed.sql
 --sqlite3 agri-insurance.db < database/seeds/customer_module_seed.sql
 BEGIN TRANSACTION;
-
 -- Clear existing customer module data to avoid conflicts with test_data.sql
 DELETE FROM claim_documents;
 DELETE FROM claims;

@@ -8,7 +8,8 @@ import { useAuth } from '../../hooks/useAuth';
 
 export function Layout() {
   const navigate = useNavigate();
-  const { logoutLocal } = useAuth();
+  const { logoutLocal, user } = useAuth();
+  const isFarmer = user?.role === 'farmer';
 
   async function handleLogout() {
     try {
@@ -29,7 +30,7 @@ export function Layout() {
               AgriSompo
             </Typography>
             <Stack direction="row" spacing={2} sx={{ ml: 4 }}>
-              <Link component={RouterLink} to="/dashboard" underline="none">
+              <Link component={RouterLink} to={isFarmer ? '/customer/dashboard' : '/dashboard'} underline="none">
                 Dashboard
               </Link>
               <Link component={RouterLink} to="/dashboard/gis" underline="none">

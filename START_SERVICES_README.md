@@ -70,6 +70,8 @@ Expected output: `200` for each service
 |-------|-------|
 | Email | admin@test.com |
 | Password | admin123 |
+| Email | farmer@test.com |
+| Password | farmer123 |
 
 ---
 

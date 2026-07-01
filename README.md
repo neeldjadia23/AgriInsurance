@@ -21,7 +21,7 @@ powershell -ExecutionPolicy Bypass -File start-services.ps1 -InitDb
 ```
 
 **Frontend**: http://localhost:3000  
-**Login**: `admin@test.com` / `admin123`
+**Login**: `admin@test.com` / `admin123` or `farmer@test.com` / `farmer123`
 
 ## 📚 Documentation
 
@@ -96,11 +96,16 @@ Stop-Job -Id <id> # Stop a service
 Receive-Job -Id <id> # View service output
 ```
 
-## 👤 Test User
+## 👤 Test Users
 
 ```
 Email: admin@test.com
 Password: admin123
+```
+
+```
+Email: farmer@test.com
+Password: farmer123
 ```
 
 ## 🗂️ Project Structure
@@ -232,7 +237,7 @@ See [SETUP.md](SETUP.md) for more solutions.
 1. ✅ Read [QUICK-REFERENCE.md](QUICK-REFERENCE.md) for command overview
 2. ? Run: `init-db.ps1` then `start-services.ps1`
 3. ✅ Access http://localhost:3000
-4. ✅ Login with admin@test.com / admin123
+4. ✅ Login with admin@test.com / admin123 or farmer@test.com / farmer123
 5. ✅ Explore GIS dashboard and analytics
 
 ---

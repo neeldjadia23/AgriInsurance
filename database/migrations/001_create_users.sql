@@ -1,11 +1,13 @@
 -- Migration: Create users table
 -- Description: Stores administrator user accounts with authentication credentials
 
-CREATE TABLE IF NOT EXISTS users (
+DROP TABLE IF EXISTS users;
+
+CREATE TABLE users (
     id TEXT PRIMARY KEY,
     email TEXT NOT NULL UNIQUE,
     password_hash TEXT NOT NULL,
-    role TEXT NOT NULL CHECK(role IN ('admin', 'underwriter', 'customer')),
+    role TEXT NOT NULL CHECK(role IN ('admin', 'underwriter', 'customer', 'farmer')),
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

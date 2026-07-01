@@ -9,10 +9,13 @@ import {
   getFarmer,
   requestProfileUpdate,
 } from "../../services/farmerApi";
+import { useAuth } from "../../hooks/useAuth";
+import { getFarmerIdFromUser } from "../../utils/tokenManager";
 
 export default function ProfilePage() {
 
-  const farmerId = "farmer-001";
+  const { user } = useAuth();
+  const farmerId = getFarmerIdFromUser(user);
 
   const [farmer, setFarmer] =
     useState<any>(null);
@@ -20,17 +23,17 @@ export default function ProfilePage() {
   useEffect(() => {
 
     async function load() {
-
-      const data =
-        await getFarmer(farmerId);
-
-      setFarmer(data);
-
+      try {
+        const data = await getFarmer(farmerId);
+        setFarmer(data);
+      } catch (err) {
+        alert("Unable to load profile data.");
+      }
     }
 
     load();
 
-  }, []);
+  }, [farmerId]);
 
   const handleChange = (
     e: any

@@ -3,7 +3,7 @@ import type { LoginResponse, TokenPair } from '../types/auth.types';
 
 export const authService = {
   async login(email: string, password: string) {
-    const response = await apiClient.post<LoginResponse>('/api/auth/login', {
+    const response = await apiClient.post<LoginResponse>('/login', {
       email,
       password,
     });
@@ -11,7 +11,7 @@ export const authService = {
   },
 
   async verifyOTP(email: string, otp: string) {
-    const response = await apiClient.post<TokenPair>('/api/auth/verify-otp', {
+    const response = await apiClient.post<TokenPair>('/verify-otp', {
       email,
       otp,
     });
@@ -19,6 +19,6 @@ export const authService = {
   },
 
   async logout() {
-    await apiClient.post('/api/auth/logout');
+    await apiClient.post('/logout');
   },
 };

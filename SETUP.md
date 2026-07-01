@@ -186,6 +186,11 @@ Email: admin@test.com
 Password: admin123
 ```
 
+```
+Email: farmer@test.com
+Password: farmer123
+```
+
 After login, you'll have OTP-based authentication and access to the GIS dashboard.
 
 ## Service Endpoints

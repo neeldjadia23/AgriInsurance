@@ -58,6 +58,14 @@ sqlite3 "%DBPath%" < "database\seeds\test_data.sql" >nul 2>&1
 if errorlevel 1 (
     echo [WARNING] Seed data loading had issues - database may still be valid
 )
+sqlite3 "%DBPath%" < "database\seeds\pune_extended_data.sql" >nul 2>&1
+if errorlevel 1 (
+    echo [WARNING] Extended seed data loading had issues - database may still be valid
+)
+sqlite3 "%DBPath%" < "database\seeds\customer_module_seed.sql" >nul 2>&1
+if errorlevel 1 (
+    echo [WARNING] Customer seed loading had issues - database may still be valid
+)
 echo [OK] Seed data processed
 
 REM Verify database
@@ -84,6 +92,8 @@ echo.
 echo Test Administrator Credentials:
 echo   Email: admin@test.com
 echo   Password: admin123
+echo   Email: farmer@test.com
+echo   Password: farmer123
 echo.
 echo Database Location: %DBPath%
 echo.

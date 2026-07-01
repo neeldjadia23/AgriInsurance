@@ -136,6 +136,7 @@ foreach ($migration in $migrations) {
 
 Write-Color "[OK] All migrations applied successfully" "Green"
 
+<<<<<<< HEAD
 # Load seed data
 $seedFiles = @(
     "test_data.sql",
@@ -145,13 +146,23 @@ foreach ($seedFile in $seedFiles) {
     $seedPath = Join-Path $migrationDir "..\seeds\$seedFile"
     if (Test-Path $seedPath) {
         Write-InfoMsg "Loading seed data: $seedFile"
+=======
+# Load seed data for demo users and sample GIS data
+$seedDir = Join-Path $PSScriptRoot "seeds"
+$seedFiles = @("test_data.sql", "pune_extended_data.sql", "customer_module_seed.sql")
+
+foreach ($seedFile in $seedFiles) {
+    $seedPath = Join-Path $seedDir $seedFile
+    if (Test-Path $seedPath) {
+        Write-InfoMsg "Loading seed data from $seedPath..."
+>>>>>>> origin/main
         try {
             & sqlite3 $DBPath ".read $seedPath" 2>&1 | ForEach-Object {
                 if ($Verbose) {
                     Write-Host "  $_"
                 }
             }
-            Write-Color "  [OK] $seedFile loaded" "Green"
+            Write-Color "  [OK] $seedFile loaded successfully" "Green"
         }
         catch {
             Write-ErrorMsg "Failed to load $seedFile : $_"
@@ -195,8 +206,9 @@ Write-Color "Database initialization complete!" "Green"
 Write-Color "============================================================================" "Cyan"
 Write-Color "`nTest Credentials:" "Yellow"
 Write-Color "  Admin: admin@test.com / admin123" "White"
-Write-Color "  Underwriter: underwriter@test.com / underwriter123" "White"
+Write-Color "  Underwriter: underwriter@test.com / admin123" "White"
 Write-Color "  Customer: customer@test.com / admin123" "White"
+Write-Color "  Farmer: farmer@test.com / farmer123" "White"
 Write-Color "`nDatabase Location: $DBPath" "Yellow"
 
 # Display summary

@@ -18,6 +18,7 @@ import { ZodError } from 'zod';
 import { authService } from '../../services/authService';
 import { loginSchema, otpSchema } from '../../types/auth.types';
 import { useAuth } from '../../hooks/useAuth';
+import { decodeTokenClaims } from '../../utils/tokenManager';
 
 type Step = 'credentials' | 'otp';
 
@@ -26,7 +27,6 @@ export function LoginPage() {
   const navigate = useNavigate();
   const { completeLogin } = useAuth();
   const [step, setStep] = useState<Step>('credentials');
-  
   const defaultEmail = role === 'customer' ? 'customer@test.com' : 
                        role === 'underwriter' ? 'underwriter@test.com' : 
                        'admin@test.com';
@@ -52,12 +52,12 @@ export function LoginPage() {
       completeLogin(tokens);
       // Decode role from the JWT to determine the right portal
       try {
-        const [, payload] = tokens.access_token.split('.');
-        const decoded = JSON.parse(window.atob(payload.replace(/-/g, '+').replace(/_/g, '/')));
-        const role = decoded.role || 'admin';
-        if (role === 'underwriter') {
+        const user = decodeTokenClaims(tokens.access_token);
+        const userRole = user?.role || 'admin';
+        
+        if (userRole === 'underwriter') {
           navigate('/underwriter/dashboard', { replace: true });
-        } else if (role === 'customer') {
+        } else if (userRole === 'customer' || userRole === 'farmer') {
           navigate('/customer/dashboard', { replace: true });
         } else {
           navigate('/dashboard', { replace: true });

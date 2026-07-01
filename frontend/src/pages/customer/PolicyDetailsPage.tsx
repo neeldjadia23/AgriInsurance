@@ -1,4 +1,5 @@
 import {
+  Alert,
   Card,
   CardContent,
   Typography,
@@ -30,6 +31,8 @@ export default function PolicyDetailsPage() {
 
   const [policy, setPolicy] =
     useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   const [changeOpen, setChangeOpen] =
     useState(false);
@@ -43,10 +46,16 @@ export default function PolicyDetailsPage() {
 
       if (!id) return;
 
-      const data =
-        await getPolicy(id);
-
-      setPolicy(data);
+      try {
+        setLoading(true);
+        setError(null);
+        const data = await getPolicy(id);
+        setPolicy(data);
+      } catch (err) {
+        setError("Unable to load policy details.");
+      } finally {
+        setLoading(false);
+      }
 
     }
 
@@ -54,36 +63,51 @@ export default function PolicyDetailsPage() {
 
   }, [id]);
 
-  if (!policy)
+  if (loading) {
     return <Typography>Loading...</Typography>;
+  }
+
+  if (error) {
+    return <Alert severity="error">{error}</Alert>;
+  }
+
+  if (!policy) {
+    return <Typography>No policy found.</Typography>;
+  }
 
   async function handleChange(
     data: any
   ) {
+    try {
+      await createPolicyChangeRequest(
+        id!,
+        data
+      );
 
-    await createPolicyChangeRequest(
-      id!,
-      data
-    );
-
-    setChangeOpen(false);
-
-    alert("Change request submitted");
+      setChangeOpen(false);
+      setError(null);
+      alert("Change request submitted");
+    } catch (err) {
+      setError("Unable to submit change request.");
+    }
 
   }
 
   async function handleCancel(
     reason: string
   ) {
+    try {
+      await createPolicyCancellationRequest(
+        id!,
+        { reason }
+      );
 
-    await createPolicyCancellationRequest(
-      id!,
-      { reason }
-    );
-
-    setCancelOpen(false);
-
-    alert("Cancellation request submitted");
+      setCancelOpen(false);
+      setError(null);
+      alert("Cancellation request submitted");
+    } catch (err) {
+      setError("Unable to submit cancellation request.");
+    }
 
   }
 

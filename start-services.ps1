@@ -9,6 +9,7 @@ $services = @(
     @{ Name = "Customer/Underwriter Service"; Path = "$projectRoot\backend\customer-service"; Command = "go run cmd/main.go"; Port = 8004 },
     @{ Name = "Analytics Service"; Path = "$projectRoot\backend\analytics-service"; Command = "go run cmd/main.go"; Port = 8082 },
     @{ Name = "GIS Service"; Path = "$projectRoot\backend\gis-report-service"; Command = "go run cmd/main.go"; Port = 8083 },
+    @{ Name = "Customer Service"; Path = "$projectRoot\backend\customer-service"; Command = "go run cmd/main.go"; Port = 8004 },
     @{ Name = "Frontend"; Path = "$projectRoot\frontend"; Command = "npm run dev"; Port = 3000 }
 )
 
@@ -44,3 +45,5 @@ Write-Host ""
 Write-Host "Login Credentials:" -ForegroundColor Yellow
 Write-Host "  Admin:       admin@test.com / admin123" -ForegroundColor White
 Write-Host "  Underwriter: underwriter@test.com / admin123" -ForegroundColor White
+Write-Host "  Customer:    customer@test.com / admin123" -ForegroundColor White
+Write-Host "  Farmer:      farmer@test.com / farmer123" -ForegroundColor White

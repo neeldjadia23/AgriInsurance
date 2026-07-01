@@ -28,56 +28,24 @@ export const getPolicy = async (
   return res.data;
 };
 
-export const createChangeRequest = async (
-  policyId: string,
-  data: any
-) => {
-
-  const res = await customerApi.post(
-    `/policies/${policyId}/change-request`,
-    data
-  );
-
-  return res.data;
-};
-
-export const createCancellationRequest = async (
-  policyId: string,
-  data: any
-) => {
-
-  const res = await customerApi.post(
-    `/policies/${policyId}/cancel-request`,
-    data
-  );
-
-  return res.data;
-};
-
 export const createPolicyChangeRequest = async (
   policyId: string,
   data: any
 ) => {
-
   const res = await customerApi.post(
     `/policies/${policyId}/change-request`,
     data
   );
-
   return res.data;
-
 };
 
 export const createPolicyCancellationRequest = async (
   policyId: string,
   data: any
 ) => {
-
   const res = await customerApi.post(
     `/policies/${policyId}/cancel-request`,
     data
   );
-
   return res.data;
-
 };

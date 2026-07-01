@@ -8,8 +8,10 @@
 -- 1. Users Table
 -- ============================================================================
 -- Password for admin@test.com: "admin123" (bcrypt cost 12)
-INSERT INTO users (id, email, password_hash, role, created_at, updated_at) VALUES
-('550e8400-e29b-41d4-a716-446655440000', 'admin@test.com', '$2a$12$gg3VzMOyLxuYIzPvX9iZd.E5E1e3gkRHrRcqV7FTZMvr.9NVsqMne', 'admin', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+-- Password for farmer@test.com: "farmer123" (bcrypt cost 12)
+INSERT OR REPLACE INTO users (id, email, password_hash, role, created_at, updated_at) VALUES
+('550e8400-e29b-41d4-a716-446655440000', 'admin@test.com', '$2a$12$gg3VzMOyLxuYIzPvX9iZd.E5E1e3gkRHrRcqV7FTZMvr.9NVsqMne', 'admin', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('550e8400-e29b-41d4-a716-446655440001', 'farmer@test.com', '$2a$12$qdBj2mNohzv1jqz7GtblzOK1kAyI5tylbE3U9Xf/RW4ZCZXOAQxni', 'farmer', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- Password for underwriter@test.com: "underwriter123" (bcrypt cost 12)
 INSERT INTO users (id, email, password_hash, role, created_at, updated_at) VALUES

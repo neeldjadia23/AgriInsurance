@@ -1,4 +1,4 @@
-import type { AuthState, TokenPair } from '../types/auth.types';
+import type { AuthState, AuthUser, TokenPair } from '../types/auth.types';
 
 const ACCESS_TOKEN_KEY = 'agrisompo.access_token';
 const REFRESH_TOKEN_KEY = 'agrisompo.refresh_token';
@@ -31,20 +31,56 @@ export function getUserRole(): string | null {
       role?: string;
     };
     return decoded.role ?? null;
+export function decodeTokenClaims(token: string | null): AuthUser | null {
+  if (!token) {
+    return null;
+  }
+
+  try {
+    const [, payload] = token.split('.');
+    if (!payload) {
+      return null;
+    }
+
+    const normalizedPayload = payload.replace(/-/g, '+').replace(/_/g, '/');
+    const decoded = JSON.parse(window.atob(normalizedPayload)) as Record<string, unknown>;
+
+    const userId = typeof decoded.user_id === 'string' ? decoded.user_id : typeof decoded.sub === 'string' ? decoded.sub : '';
+    const email = typeof decoded.email === 'string' ? decoded.email : '';
+    const role = typeof decoded.role === 'string' ? decoded.role : 'farmer';
+
+    return {
+      id: userId || email || 'unknown',
+      email,
+      role,
+    };
+>>>>>>> origin/main
   } catch {
     return null;
   }
 }
+export function getFarmerIdFromUser(user: AuthUser | null | undefined) {
+  if (!user) {
+    return 'farmer-001';
+  }
 
+  if (user.role === 'farmer') {
+    return 'farmer-001';
+  }
+
+  return 'farmer-001';
+}
 export function getAuthState(): AuthState {
   const accessToken = getAccessToken();
   const refreshToken = getRefreshToken();
+  const isAuthenticated = Boolean(accessToken && !isTokenExpired(accessToken));
 
   return {
     accessToken,
     refreshToken,
-    isAuthenticated: Boolean(accessToken && !isTokenExpired(accessToken)),
+    isAuthenticated,
     role: getUserRole(),
+    user: isAuthenticated ? decodeTokenClaims(accessToken) : null,
   };
 }
 

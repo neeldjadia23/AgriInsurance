@@ -66,4 +66,4 @@ echo "  GIS Service:       http://localhost:8083/health"
 echo "  Customer Service:  http://localhost:8004"
 echo "  Frontend:          http://localhost:3001"
 echo
-echo "Default Login: admin@test.com / admin123"
+echo "Default Logins: admin@test.com / admin123, farmer@test.com / farmer123"

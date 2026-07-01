@@ -40,8 +40,9 @@ echo Service URLs:
 echo   Auth Service:      http://localhost:8001/health
 echo   Analytics Service: http://localhost:8082/health
 echo   GIS Service:       http://localhost:8083/health
+echo   Customer Service:  http://localhost:8004
 echo   Frontend:          http://localhost:3000
 echo.
-echo Default Login: admin@test.com / admin123
+echo Default Logins: admin@test.com, underwriter@test.com, customer@test.com / admin123, farmer@test.com / farmer123
 echo.
 pause

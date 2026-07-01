@@ -74,13 +74,13 @@ export function Dashboard() {
       try {
         setLoading(true);
 
-        // Fetch from Analytics Service
-        const analyticsResponse = await axios.get('http://localhost:8082/api/dashboard');
+        // Fetch from Analytics Service through nginx proxy
+        const analyticsResponse = await axios.get('/api/analytics/dashboard');
         console.log('Analytics response:', analyticsResponse.data);
         const analyticsData = analyticsResponse.data;
 
-        // Fetch from GIS Service for field statistics
-        const gisResponse = await axios.get('http://localhost:8083/api/fields');
+        // Fetch from GIS Service through nginx proxy
+        const gisResponse = await axios.get('/api/gis/fields');
         console.log('GIS response:', gisResponse.data);
         const gisData = gisResponse.data.fields || [];
 
@@ -216,7 +216,7 @@ export function Dashboard() {
       legend: {
         position: 'bottom' as const,
         labels: {
-          font: { size: 12, weight: '500' as const },
+          font: { size: 12, weight: 'bold' as const },
           padding: 15,
           boxPadding: 5,
         },
