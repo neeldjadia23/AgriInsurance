@@ -2,10 +2,11 @@ package main
 
 import (
 	"log"
-    "github.com/gin-contrib/cors"
+
 	"github.com/agrisompo/customer-service/internal/config"
 	"github.com/agrisompo/customer-service/internal/handlers"
 	"github.com/agrisompo/customer-service/internal/services"
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 )
 
@@ -20,53 +21,53 @@ func main() {
 	router := gin.Default()
 	router.Static("/reports", "./reports")
 	router.Use(cors.New(cors.Config{
-    AllowOrigins: []string{
-        "http://localhost:3000",
-        "http://localhost:3001",
-        "http://127.0.0.1:3000",
-        "http://127.0.0.1:3001",
-    },
-    AllowMethods: []string{
-        "GET",
-        "POST",
-        "PUT",
-        "DELETE",
-        "OPTIONS",
-    },
-    AllowHeaders: []string{
-        "Origin",
-        "Content-Type",
-        "Authorization",
-    },
-    AllowCredentials: true,
-}))
-reportService := services.NewReportService(db)
+		AllowOrigins: []string{
+			"http://localhost:3000",
+			"http://localhost:3001",
+			"http://127.0.0.1:3000",
+			"http://127.0.0.1:3001",
+		},
+		AllowMethods: []string{
+			"GET",
+			"POST",
+			"PUT",
+			"DELETE",
+			"OPTIONS",
+		},
+		AllowHeaders: []string{
+			"Origin",
+			"Content-Type",
+			"Authorization",
+		},
+		AllowCredentials: true,
+	}))
+	reportService := services.NewReportService(db)
 	policyService := services.NewPolicyService(db)
 	farmerService := services.NewFarmerService(db)
 	policyHandler := handlers.NewPolicyHandler(
 		policyService,
 	)
 	notificationService :=
-    services.NewNotificationService(db)
+		services.NewNotificationService(db)
 	claimService :=
-	services.NewClaimService(db)
+		services.NewClaimService(db)
 	dashboardService :=
-	services.NewDashboardService(db)
+		services.NewDashboardService(db)
 
-dashboardHandler :=
-	handlers.NewDashboardHandler(
-		dashboardService,
-	)
+	dashboardHandler :=
+		handlers.NewDashboardHandler(
+			dashboardService,
+		)
 	claimDocumentService :=
-	services.NewClaimDocumentService(db)
+		services.NewClaimDocumentService(db)
 	claimDocumentHandler :=
-	handlers.NewClaimDocumentHandler(
-		claimDocumentService,
-	)
+		handlers.NewClaimDocumentHandler(
+			claimDocumentService,
+		)
 	claimHandler :=
-	handlers.NewClaimHandler(claimService)
+		handlers.NewClaimHandler(claimService)
 	notificationHandler :=
-    handlers.NewNotificationHandler(notificationService)
+		handlers.NewNotificationHandler(notificationService)
 	reportHandler := handlers.NewReportHandler(reportService)
 	farmerHandler := handlers.NewFarmerHandler(farmerService)
 	services.EnsureUploadDirectory()
@@ -77,44 +78,44 @@ dashboardHandler :=
 			"/farmers/:id",
 			farmerHandler.GetProfile,
 		)
-customer.GET(
-	"/reports",
-	reportHandler.GetReports,
-)
-customer.POST(
-	"/claims/:id/documents",
-	claimDocumentHandler.UploadDocument,
-)
-customer.GET(
-	"/notifications/unread-count",
-	notificationHandler.GetUnreadCount,
-)
-customer.GET(
-	"/claims/:id/documents",
-	claimDocumentHandler.GetDocuments,
-)
-customer.GET(
-	"/dashboard",
-	dashboardHandler.GetDashboard,
-)
-customer.GET(
-    "/notifications",
-    notificationHandler.GetNotifications,
-)
-customer.GET(
-	"/claims",
-	claimHandler.GetClaims,
-)
+		customer.GET(
+			"/reports",
+			reportHandler.GetReports,
+		)
+		customer.POST(
+			"/claims/:id/documents",
+			claimDocumentHandler.UploadDocument,
+		)
+		customer.GET(
+			"/notifications/unread-count",
+			notificationHandler.GetUnreadCount,
+		)
+		customer.GET(
+			"/claims/:id/documents",
+			claimDocumentHandler.GetDocuments,
+		)
+		customer.GET(
+			"/dashboard",
+			dashboardHandler.GetDashboard,
+		)
+		customer.GET(
+			"/notifications",
+			notificationHandler.GetNotifications,
+		)
+		customer.GET(
+			"/claims",
+			claimHandler.GetClaims,
+		)
 
-customer.GET(
-	"/claims/:id",
-	claimHandler.GetClaim,
-)
+		customer.GET(
+			"/claims/:id",
+			claimHandler.GetClaim,
+		)
 
-customer.POST(
-	"/claims",
-	claimHandler.CreateClaim,
-)
+		customer.POST(
+			"/claims",
+			claimHandler.CreateClaim,
+		)
 		customer.GET(
 			"/farmers/:id/plots",
 			farmerHandler.GetLandPlots,
@@ -145,13 +146,13 @@ customer.POST(
 			policyHandler.CreateCancellationRequest,
 		)
 		customer.PUT(
-    "/claims/:id/withdraw",
-    claimHandler.WithdrawClaim,
-)
-customer.PUT(
-	"/notifications/:id/read",
-	notificationHandler.MarkAsRead,
-)
+			"/claims/:id/withdraw",
+			claimHandler.WithdrawClaim,
+		)
+		customer.PUT(
+			"/notifications/:id/read",
+			notificationHandler.MarkAsRead,
+		)
 	}
 
 	router.Run(":8004")

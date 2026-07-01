@@ -3,7 +3,7 @@ import { getAccessToken } from '../utils/tokenManager';
 import type { FieldData, FieldsResponse } from '../types/field';
 
 const gisClient = axios.create({
-  baseURL: 'http://localhost:8083',
+  baseURL: '/api/gis',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -19,7 +19,9 @@ gisClient.interceptors.request.use((config) => {
 
 
 export const gisService = {
-  getFields: () => gisClient.get<FieldsResponse>('/api/fields'),
-  //getFields: () => gisClient.get<FieldData[]>('/api/fields'),
-  getFieldsGeoJSON: () => gisClient.get('/api/fields/geojson'),
+  getFields: () => gisClient.get<FieldsResponse>('/fields'),
+  //getFields: () => gisClient.get<FieldData[]>('/fields'),
+  getFieldsGeoJSON: () => gisClient.get('/fields/geojson'),
+  generateReport: (plotId: string) =>
+    gisClient.post('/reports/generate', { plot_id: plotId }),
 };

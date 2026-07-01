@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export interface User {
+export interface AuthUser {
   id: string;
   email: string;
   role: string;
@@ -22,6 +22,7 @@ export interface AuthState {
   accessToken: string | null;
   refreshToken: string | null;
   isAuthenticated: boolean;
+  user: AuthUser | null;
 }
 
 export const loginSchema = z.object({

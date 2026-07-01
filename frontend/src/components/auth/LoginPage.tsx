@@ -18,6 +18,7 @@ import { ZodError } from 'zod';
 import { authService } from '../../services/authService';
 import { loginSchema, otpSchema } from '../../types/auth.types';
 import { useAuth } from '../../hooks/useAuth';
+import { decodeTokenClaims } from '../../utils/tokenManager';
 
 type Step = 'credentials' | 'otp';
 
@@ -25,8 +26,8 @@ export function LoginPage() {
   const navigate = useNavigate();
   const { completeLogin } = useAuth();
   const [step, setStep] = useState<Step>('credentials');
-  const [email, setEmail] = useState('admin@test.com');
-  const [password, setPassword] = useState('admin123');
+  const [email, setEmail] = useState('farmer@test.com');
+  const [password, setPassword] = useState('farmer123');
   const [otp, setOtp] = useState('');
   const [fieldError, setFieldError] = useState<string | null>(null);
 
@@ -42,7 +43,9 @@ export function LoginPage() {
     mutationFn: () => authService.verifyOTP(email, otp),
     onSuccess: (tokens) => {
       completeLogin(tokens);
-      navigate('/dashboard', { replace: true });
+      const user = decodeTokenClaims(tokens.access_token);
+      const targetPath = user?.role === 'farmer' ? '/customer/dashboard' : '/dashboard';
+      navigate(targetPath, { replace: true });
     },
   });
 

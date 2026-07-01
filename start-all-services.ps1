@@ -8,6 +8,7 @@ $services = @(
     @{ Name = "Auth Service"; Path = "$projectRoot\backend\auth-service"; Command = "go run cmd/main.go"; Port = 8001 },
     @{ Name = "Analytics Service"; Path = "$projectRoot\backend\analytics-service"; Command = "go run cmd/main.go"; Port = 8082 },
     @{ Name = "GIS Service"; Path = "$projectRoot\backend\gis-report-service"; Command = "go run cmd/main.go"; Port = 8083 },
+    @{ Name = "Customer Service"; Path = "$projectRoot\backend\customer-service"; Command = "go run cmd/main.go"; Port = 8004 },
     @{ Name = "Frontend"; Path = "$projectRoot\frontend"; Command = "npm run dev"; Port = 3001 }
 )
 
@@ -43,6 +44,7 @@ Write-Host "Service URLs:" -ForegroundColor Yellow
 Write-Host "  Auth Service:      http://localhost:8001/health" -ForegroundColor White
 Write-Host "  Analytics Service: http://localhost:8082/health" -ForegroundColor White
 Write-Host "  GIS Service:       http://localhost:8083/health" -ForegroundColor White
+Write-Host "  Customer Service:  http://localhost:8004" -ForegroundColor White
 Write-Host "  Frontend:          http://localhost:3001" -ForegroundColor White
 Write-Host ""
-Write-Host "Default Login: admin@test.com / admin123" -ForegroundColor Yellow
+Write-Host "Default Logins: admin@test.com / admin123, farmer@test.com / farmer123" -ForegroundColor Yellow

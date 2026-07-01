@@ -149,19 +149,25 @@ done
 print_color "✓ All migrations applied successfully" "$GREEN"
 
 # Seed data
-SEED_FILE="$PROJECT_ROOT/database/seeds/test_data.sql"
+SEED_FILES=(
+    "$PROJECT_ROOT/database/seeds/test_data.sql"
+    "$PROJECT_ROOT/database/seeds/pune_extended_data.sql"
+    "$PROJECT_ROOT/database/seeds/customer_module_seed.sql"
+)
 
-if [ -f "$SEED_FILE" ]; then
-    info "Loading seed data..."
+for SEED_FILE in "${SEED_FILES[@]}"; do
+    if [ -f "$SEED_FILE" ]; then
+        info "Loading seed data from $(basename "$SEED_FILE")..."
 
-    if [ "$VERBOSE" = true ]; then
-        sqlite3 "$DB_PATH" ".read $SEED_FILE"
-    else
-        sqlite3 "$DB_PATH" ".read $SEED_FILE" >/dev/null
+        if [ "$VERBOSE" = true ]; then
+            sqlite3 "$DB_PATH" ".read $SEED_FILE"
+        else
+            sqlite3 "$DB_PATH" ".read $SEED_FILE" >/dev/null
+        fi
+
+        print_color "✓ Seed data loaded successfully" "$GREEN"
     fi
-
-    print_color "✓ Seed data loaded successfully" "$GREEN"
-fi
+done
 
 # Verification
 info "Verifying database..."
@@ -184,9 +190,11 @@ echo -e "${GREEN}Database initialization complete!${NC}"
 echo -e "${CYAN}============================================================================${NC}"
 
 echo
-echo -e "${YELLOW}Test Administrator Credentials:${NC}"
+echo -e "${YELLOW}Test Credentials:${NC}"
 echo "  Email: admin@test.com"
 echo "  Password: admin123"
+echo "  Email: farmer@test.com"
+echo "  Password: farmer123"
 
 echo
 echo -e "${YELLOW}Database Location:${NC} $DB_PATH"
